@@ -4,11 +4,11 @@
 
 #include <glad/glad.h>
 
-#include "shader.h"
+#include <glm/glm.hpp>
+#include <glm/ext.hpp>
 
-//Screen dimension constants
-int SCREEN_WIDTH;
-int SCREEN_HEIGHT;
+#include "shader.h"
+#include "camera.h"
 
 const int LOGICAL_WIDTH = 1920;
 const int LOGICAL_HEIGHT = 1080;
@@ -29,11 +29,8 @@ int main(int argc, char** args) {
 
     SDL_DisplayMode DM;
     SDL_GetCurrentDisplayMode(0, &DM);
-    SCREEN_WIDTH = DM.w;
-    SCREEN_HEIGHT = DM.h;
-
-    int window_width = SCREEN_WIDTH;
-    int window_height = SCREEN_HEIGHT;
+    int window_width = DM.w;
+    int window_height = DM.h;
 
     window = SDL_CreateWindow(
         "Basic Renderer",
@@ -69,6 +66,9 @@ int main(int argc, char** args) {
 
     Shader shader { "shaders/shader.vs", "shaders/shader.fs" };
     shader.use();
+
+    Camera cam {};
+    cam.setPosition(glm::vec3(0.0f, 0.0f, -3.0f));
 
     // Give vertex data to GPU
     float vertices[] = {
@@ -110,15 +110,22 @@ int main(int argc, char** args) {
         glClearColor(1.0f, 0.0f, 0.0f, 1.0f);
         glClear(GL_COLOR_BUFFER_BIT);
 
+        shader.use();
+        shader.setUniform("mat_view", cam.getViewMatrix());
+        shader.setUniform("mat_proj", cam.getProjectionMatrix());
+
         glBindVertexArray(VAO);
         glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_INT, 0);
-        // glDrawArrays(GL_TRIANGLES, 0, 3);
 
         SDL_GL_SwapWindow(window);
 
         while (SDL_PollEvent(&e)) {
             if (e.type == SDL_QUIT) quit = true;
         }
+
+        const Uint8* state = SDL_GetKeyboardState(NULL);
+        if (state[SDL_SCANCODE_W]) cam.translate(glm::vec3(0, 0, 0.01));
+        else if (state[SDL_SCANCODE_S]) cam.translate(glm::vec3(0, 0, -0.01));
 
         int width;
         int height;

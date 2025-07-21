@@ -1,0 +1,18 @@
+#include "camera.h"
+
+#include <glm/glm.hpp>
+#include <glm/ext.hpp>
+
+
+glm::mat4 Camera::getViewMatrix() {
+    glm::mat4 view = glm::mat4(1.0f);
+    view = glm::translate(view, pos);
+
+    return view;
+}
+
+glm::mat4 Camera::getProjectionMatrix() {
+    glm::mat4 proj = glm::perspective(glm::radians(fov), aspect, near, far);
+
+    return proj;
+}

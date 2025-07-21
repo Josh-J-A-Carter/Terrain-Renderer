@@ -5,7 +5,8 @@
             "includePath": [
                 "${workspaceFolder}/**",
                 "${workspaceFolder}/include",
-                "${workspaceFolder}/glad/include"
+                "${workspaceFolder}/glad/include",
+                "${workspaceFolder}/glm"
             ],
             "defines": [
                 "_DEBUG",

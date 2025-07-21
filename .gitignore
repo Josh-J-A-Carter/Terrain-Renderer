@@ -1,1 +1,4 @@
 bin
+glm/cmake
+glm/util
+glm/doc

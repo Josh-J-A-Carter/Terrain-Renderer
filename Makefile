@@ -1,8 +1,8 @@
-OBJS = src/utilities.cpp src/shader.cpp src/main.cpp glad/src/glad.c
+OBJS = src/utilities.cpp src/shader.cpp src/camera.cpp src/main.cpp glad/src/glad.c
 
 CC = g++
 
-INCLUDE_PATHS = -I ./include/ -I ./glad/include/
+INCLUDE_PATHS = -I ./include/ -I ./glad/include/ -I ./glm/
 
 LINKER_FLAGS = -lmingw32 -lSDL2main -lSDL2
 

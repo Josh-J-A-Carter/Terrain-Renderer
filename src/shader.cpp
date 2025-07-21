@@ -2,6 +2,8 @@
 
 #include <glad/glad.h>
 
+#include <glm/mat4x4.hpp>
+
 #include "shader.h"
 #include "utilities.h"
 
@@ -60,4 +62,25 @@ void Shader::initialise(std::string vert, std::string frag) {
         printf("Failed to link shaders; %s\n", info);
         exit(EXIT_FAILURE);
     }
+}
+
+void Shader::setUniform(std::string name, glm::mat4 mat) {
+    unsigned int loc = glGetUniformLocation(program, name.c_str());
+    glUniformMatrix4fv(loc, 1, GL_FALSE, &mat[0][0]);
+}
+
+
+void Shader::setUniform(std::string name, int val) {
+    unsigned int loc = glGetUniformLocation(program, name.c_str());
+    glUniform1i(loc, val);
+}
+
+void Shader::setUniform(std::string name, float val) {
+    unsigned int loc = glGetUniformLocation(program, name.c_str());
+    glUniform1f(loc, val);
+}
+
+void Shader::setUniform(std::string name, glm::vec3 vec) {
+    unsigned int loc = glGetUniformLocation(program, name.c_str());
+    glUniform3fv(loc, 1, &vec[0]);
 }
