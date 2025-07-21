@@ -1,7 +1,9 @@
 #version 410 core
 
+in vec4 f_col;
+
 out vec4 fragColor;
 
 void main() {
-    fragColor = vec4(0.0f, 1.0f, 0.0f, 1.0f);
+    fragColor = f_col;
 }

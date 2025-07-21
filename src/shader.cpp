@@ -1,0 +1,63 @@
+#include <SDL2/SDL.h>
+
+#include <glad/glad.h>
+
+#include "shader.h"
+#include "utilities.h"
+
+void Shader::use() {
+    glUseProgram(program);
+}
+
+void Shader::initialise(std::string vert, std::string frag) {
+    int success {};
+    char info[512];
+
+    // Vertex shader
+    std::string vert_shader_src = read_file(vert);
+    const char* vert_shader_src_arr { vert_shader_src.c_str() };
+    
+    unsigned int vert_shader;
+    vert_shader = glCreateShader(GL_VERTEX_SHADER);
+    glShaderSource(vert_shader, 1, &vert_shader_src_arr, NULL);
+    glCompileShader(vert_shader);
+
+    glGetShaderiv(vert_shader, GL_COMPILE_STATUS, &success);
+    if (!success) {
+        char info[512];
+        glGetShaderInfoLog(vert_shader, 512, NULL, info);
+        printf("Failed to compile vert shader; %s\n", info);
+        exit(EXIT_FAILURE);
+    }
+
+    // Fragment shader
+    std::string frag_shader_src = read_file(frag);
+    const char* frag_shader_src_arr { frag_shader_src.c_str() };
+
+    unsigned int frag_shader;
+    frag_shader = glCreateShader(GL_FRAGMENT_SHADER);
+    glShaderSource(frag_shader, 1, &frag_shader_src_arr, NULL);
+    glCompileShader(frag_shader);
+    glGetShaderiv(frag_shader, GL_COMPILE_STATUS, &success);
+    if (!success) {
+        char info[512];
+        glGetShaderInfoLog(frag_shader, 512, NULL, info);
+        printf("Failed to compile frag shader; %s\n", info);
+        exit(EXIT_FAILURE);
+    }
+    
+    program = glCreateProgram();
+    glAttachShader(program, vert_shader);
+    glAttachShader(program, frag_shader);
+    glLinkProgram(program);
+    glDeleteShader(vert_shader);
+    glDeleteShader(frag_shader);
+
+    glGetProgramiv(program, GL_LINK_STATUS, &success);
+    if (!success) {
+        char info[512];
+        glGetProgramInfoLog(program, 512, NULL, info);
+        printf("Failed to link shaders; %s\n", info);
+        exit(EXIT_FAILURE);
+    }
+}
