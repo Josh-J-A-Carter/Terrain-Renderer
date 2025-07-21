@@ -1,8 +1,8 @@
-OBJS = src/main.cpp
+OBJS = src/main.cpp glad/src/glad.c
 
 CC = g++
 
-INCLUDE_PATHS = -I ./include
+INCLUDE_PATHS = -I ./include/ -I ./glad/include/
 
 LINKER_FLAGS = -lmingw32 -lSDL2main -lSDL2
 
