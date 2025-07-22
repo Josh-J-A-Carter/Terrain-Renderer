@@ -1,4 +1,4 @@
-OBJS = src/utilities.cpp src/shader.cpp src/context.cpp src/object.cpp src/camera.cpp src/main.cpp glad/src/glad.c
+OBJS = src/utilities.cpp src/shader.cpp src/transform.cpp src/context.cpp src/object.cpp src/camera.cpp src/main.cpp glad/src/glad.c
 
 CC = g++
 

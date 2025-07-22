@@ -79,7 +79,7 @@ int main(int argc, char** args) {
         }
     };
 
-    player.getTransform()->setPosition(glm::vec3(0.0f, 0.0f, -3.0f));
+    player.getTransform()->setPosition(glm::vec3(0.0f, 0.0f, 3.0f));
     Camera* cam = player.findComponent<Camera>();
 
     // Give vertex data to GPU
@@ -116,9 +116,47 @@ int main(int argc, char** args) {
     glBufferData(GL_ELEMENT_ARRAY_BUFFER, sizeof(indices), indices, GL_STATIC_DRAW); 
 
     // Game loop
-    SDL_Event e;
+    SDL_Event evt;
     bool quit = false;
+
     while (quit == false) {
+        Transform* transform = player.getTransform();
+
+        while (SDL_PollEvent(&evt)) {
+            if (evt.type == SDL_QUIT) quit = true;
+
+            if (evt.type == SDL_MOUSEMOTION) {
+                transform->rotate({ evt.motion.yrel * 0.1f, evt.motion.xrel * 0.1f, 0 });
+            }
+        }
+
+        SDL_WarpMouseInWindow(window, window_width / 2, window_height / 2);
+        SDL_SetRelativeMouseMode(SDL_TRUE);
+
+        const Uint8* state = SDL_GetKeyboardState(NULL);
+
+        float speed = 0.005f;
+
+        if (state[SDL_SCANCODE_W]) transform->translate(speed * transform->forward());
+        else if (state[SDL_SCANCODE_S]) transform->translate(-speed * transform->forward());
+
+        if (state[SDL_SCANCODE_D]) transform->translate(speed * transform->right());
+        else if (state[SDL_SCANCODE_A]) transform->translate(-speed * transform->right());
+
+        if (state[SDL_SCANCODE_SPACE]) transform->translate(speed * transform->up());
+        else if (state[SDL_SCANCODE_LSHIFT]) transform->translate(-speed * transform->up());
+
+
+        int width;
+        int height;
+
+        SDL_GetWindowSize(window, &width, &height);
+
+        window_width = width;
+        window_height = height;
+        glViewport(0, 0, window_width, window_height);
+
+        // Render
         glClearColor(1.0f, 0.0f, 0.0f, 1.0f);
         glClear(GL_COLOR_BUFFER_BIT);
 
@@ -130,23 +168,6 @@ int main(int argc, char** args) {
         glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_INT, 0);
 
         SDL_GL_SwapWindow(window);
-
-        while (SDL_PollEvent(&e)) {
-            if (e.type == SDL_QUIT) quit = true;
-        }
-
-        const Uint8* state = SDL_GetKeyboardState(NULL);
-        if (state[SDL_SCANCODE_W]) player.getTransform()->translate(glm::vec3(0, 0, 0.01));
-        else if (state[SDL_SCANCODE_S]) player.getTransform()->translate(glm::vec3(0, 0, -0.01));
-
-        int width;
-        int height;
-
-        SDL_GetWindowSize(window, &width, &height);
-
-        window_width = width;
-        window_height = height;
-        glViewport(0, 0, window_width, window_height);
     }
 
     SDL_DestroyWindow(window);
