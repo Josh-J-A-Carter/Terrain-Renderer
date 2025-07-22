@@ -1,5 +1,7 @@
 #include <string>
 
+#include <iostream>
+
 #include <SDL2/SDL.h>
 
 #include <glad/glad.h>
@@ -8,7 +10,10 @@
 #include <glm/ext.hpp>
 
 #include "shader.h"
+
+#include "object.h"
 #include "camera.h"
+#include "transform.h"
 
 const int LOGICAL_WIDTH = 1920;
 const int LOGICAL_HEIGHT = 1080;
@@ -61,14 +66,21 @@ int main(int argc, char** args) {
         exit(EXIT_FAILURE);
     }
 
+    // OpenGL stuff
     glViewport(0, 0, window_width, window_height);
-
 
     Shader shader { "shaders/shader.vs", "shaders/shader.fs" };
     shader.use();
 
-    Camera cam {};
-    cam.setPosition(glm::vec3(0.0f, 0.0f, -3.0f));
+    // Scene
+    Object player {
+        {
+            new Camera()
+        }
+    };
+
+    player.getTransform()->setPosition(glm::vec3(0.0f, 0.0f, -3.0f));
+    Camera* cam = player.findComponent<Camera>();
 
     // Give vertex data to GPU
     float vertices[] = {
@@ -111,8 +123,8 @@ int main(int argc, char** args) {
         glClear(GL_COLOR_BUFFER_BIT);
 
         shader.use();
-        shader.setUniform("mat_view", cam.getViewMatrix());
-        shader.setUniform("mat_proj", cam.getProjectionMatrix());
+        shader.setUniform("mat_view", cam->getViewMatrix());
+        shader.setUniform("mat_proj", cam->getProjectionMatrix());
 
         glBindVertexArray(VAO);
         glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_INT, 0);
@@ -124,8 +136,8 @@ int main(int argc, char** args) {
         }
 
         const Uint8* state = SDL_GetKeyboardState(NULL);
-        if (state[SDL_SCANCODE_W]) cam.translate(glm::vec3(0, 0, 0.01));
-        else if (state[SDL_SCANCODE_S]) cam.translate(glm::vec3(0, 0, -0.01));
+        if (state[SDL_SCANCODE_W]) player.getTransform()->translate(glm::vec3(0, 0, 0.01));
+        else if (state[SDL_SCANCODE_S]) player.getTransform()->translate(glm::vec3(0, 0, -0.01));
 
         int width;
         int height;

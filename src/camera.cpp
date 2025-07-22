@@ -1,12 +1,13 @@
-#include "camera.h"
-
 #include <glm/glm.hpp>
 #include <glm/ext.hpp>
 
+#include "transform.h"
+
+#include "camera.h"
 
 glm::mat4 Camera::getViewMatrix() {
     glm::mat4 view = glm::mat4(1.0f);
-    view = glm::translate(view, pos);
+    view = glm::translate(view, transform->getPosition());
 
     return view;
 }
