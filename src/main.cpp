@@ -15,6 +15,8 @@
 #include "camera.h"
 #include "transform.h"
 
+#include "ref.h"
+
 const int LOGICAL_WIDTH = 1920;
 const int LOGICAL_HEIGHT = 1080;
 
