@@ -82,7 +82,7 @@ int main(int argc, char** args) {
     };
 
     player.getTransform()->setPosition(glm::vec3(0.0f, 0.0f, 3.0f));
-    Camera* cam = player.findComponent<Camera>();
+    ref<Camera> cam = player.findComponent<Camera>();
 
     // Give vertex data to GPU
     float vertices[] = {
@@ -122,7 +122,7 @@ int main(int argc, char** args) {
     bool quit = false;
 
     while (quit == false) {
-        Transform* transform = player.getTransform();
+        ref<Transform> transform = player.getTransform();
 
         while (SDL_PollEvent(&evt)) {
             if (evt.type == SDL_QUIT) quit = true;
@@ -147,7 +147,6 @@ int main(int argc, char** args) {
 
         if (state[SDL_SCANCODE_SPACE]) transform->translate(speed * transform->up());
         else if (state[SDL_SCANCODE_LSHIFT]) transform->translate(-speed * transform->up());
-
 
         int width;
         int height;

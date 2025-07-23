@@ -1,17 +1,22 @@
 #ifndef COMPONENT_H
 #define COMPONENT_H
 
+#include "ref.h"
+
 struct Context;
 class Object;
 class Transform;
 
 class Component {
     protected:
-        Object* object {};
-        Transform* transform {};
+        ref<Object> object {};
+        ref<Transform> transform {};
 
     public:
-        void initialise(Object* obj, Transform* trans) { object = obj; transform = trans; }
+        void initialise(ref<Object> obj, ref<Transform> trans) {
+            object = obj;
+            transform = trans;
+        }
 
         virtual void start(Context* context) {}
 

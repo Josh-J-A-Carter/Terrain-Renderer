@@ -3,15 +3,19 @@
 
 #include <vector>
 
+#include "ref.h"
 #include "transform.h"
 #include "component.h"
+
+#include <iostream>
 
 struct Context;
 
 class Object {
     private:
-        Transform transform {};
-        std::vector<Component*> components {};
+        ref<Object> myself { this };
+        ref<Transform> transform { new Transform() };
+        std::vector<ref<Component>*> components {};
 
     public:
         Object(std::vector<Component*> cmps) {
@@ -19,24 +23,30 @@ class Object {
         };
 
         ~Object() {
-            for (Component* cmp : components) delete cmp;
+            for (ref<Component>* cmp_ref : components) {
+                cmp_ref->destroy();
+                delete cmp_ref;
+            }
         }
 
         void start(Context* context);
 
         void run(Context* context);
 
-        Transform* getTransform() { return &transform; };
+        ref<Transform> getTransform() { return transform; };
 
-        std::vector<Component*>* getComponents() { return &components; };
+        std::vector<ref<Component>*>* getComponents() { return &components; };
 
+        /**
+         * Note: this functon takes ownership of `cmp`!
+         */
         void addComponent(Component* cmp);
 
         template <typename Comp>
-        Comp* findComponent() {
-            for (Component* component : components) {
-                Comp* cmp = dynamic_cast<Comp*>(component);
-                if (cmp) return cmp;
+        ref<Comp> findComponent() {
+            for (ref<Component>* cmp_ref : components) {
+                Comp* cmp = dynamic_cast<Comp*>(*(*cmp_ref));
+                if (cmp) return ref (cmp, (*cmp_ref).siblings());
             }
 
             return nullptr;

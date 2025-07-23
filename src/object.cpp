@@ -4,22 +4,22 @@
 #include "component.h"
 
 void Object::start(Context* context) {
-    context->setCurrentObject(this);
+    context->setCurrentObject(myself);
     
-    for (Component* cmp : components) cmp->start(context);
+    for (ref<Component>* cmp : components) (*cmp)->start(context);
     
     context->setCurrentObject(nullptr);
 }
 
 void Object::run(Context* context) {
-    context->setCurrentObject(this);
+    context->setCurrentObject(myself);
 
-    for (Component* cmp : components) cmp->run(context);
+    for (ref<Component>* cmp : components) (*cmp)->run(context);
 
     context->setCurrentObject(nullptr);
 }
 
 void Object::addComponent(Component* cmp) {
-    cmp->initialise(this, &transform);
-    components.push_back(cmp);
+    cmp->initialise(myself, transform);
+    components.push_back(new ref(cmp));
 }
