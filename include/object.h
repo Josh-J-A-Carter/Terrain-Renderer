@@ -16,6 +16,7 @@ class Object {
         ref<Object> myself { this };
         ref<Transform> transform { new Transform() };
         std::vector<ref<Component>*> components {};
+        bool alive { true };
 
     public:
         Object(std::vector<Component*> cmps) {
@@ -23,10 +24,14 @@ class Object {
         };
 
         ~Object() {
+            if (alive == false) return;
+
             for (ref<Component>* cmp_ref : components) {
                 cmp_ref->destroy();
                 delete cmp_ref;
             }
+
+            alive = false;
         }
 
         void start(Context* context);

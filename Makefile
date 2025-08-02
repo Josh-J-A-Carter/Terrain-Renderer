@@ -1,12 +1,17 @@
-OBJS = src/utilities.cpp src/shader.cpp src/transform.cpp src/context.cpp src/object.cpp src/camera.cpp src/main.cpp glad/src/glad.c
+WEBGL ?= 0
 
 CC = g++
 
+OBJS = src/utilities.cpp src/shader.cpp src/transform.cpp src/context.cpp src/object.cpp src/camera.cpp src/app.cpp src/main.cpp glad/src/glad.c
 INCLUDE_PATHS = -I ./include/ -I ./glad/include/ -I ./glm/
-
 LINKER_FLAGS = -lmingw32 -lSDL2main -lSDL2
-
 OBJ_NAME = bin/app
+
+ifeq ($(WEBGL), 1)
+	CC = emcc
+	LINKER_FLAGS = --preload-file shaders -sUSE_SDL=2 -sFULL_ES3=1 -sWASM=1 -sINITIAL_MEMORY=106168320 
+	OBJ_NAME = bin/app.html
+endif
 
 all : $(OBJS)
 	$(CC) $(OBJS) $(INCLUDE_PATHS) $(COMPILER_FLAGS) $(LINKER_FLAGS) -o $(OBJ_NAME)
