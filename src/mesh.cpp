@@ -26,7 +26,6 @@ void Mesh::start(Application* app) {
     };
 
     num_vertices = indices.size();
-    
     glGenVertexArrays(1, &VAO);
     glBindVertexArray(VAO);
 
@@ -42,7 +41,7 @@ void Mesh::start(Application* app) {
 
     glGenBuffers(1, &EBO);
     glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, EBO);
-    glBufferData(GL_ELEMENT_ARRAY_BUFFER, sizeof(indices), indices.data(), GL_STATIC_DRAW); 
+    glBufferData(GL_ELEMENT_ARRAY_BUFFER, num_vertices * sizeof(indices), indices.data(), GL_STATIC_DRAW); 
 }
 
 void Mesh::render(Application* app) {
