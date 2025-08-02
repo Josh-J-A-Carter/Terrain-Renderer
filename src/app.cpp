@@ -10,9 +10,11 @@
 
 #include <glad/glad.h>
 
+#include "input.h"
 #include "shader.h"
 #include "camera.h"
 #include "mesh.h"
+#include "player_movement.h"
 
 
 void Application::start() {
@@ -68,7 +70,7 @@ void Application::start() {
     shader.use();
 
     // Scene
-    Object* player { new Object({ new Camera() }) };
+    Object* player { new Object({ new Camera(), new PlayerMovement() }) };
     player->getTransform()->setPosition(glm::vec3(0.0f, 0.0f, 3.0f));
     objects.push_back(player);
 
@@ -82,32 +84,11 @@ void Application::start() {
 }
 
 void Application::run() {
-    SDL_Event evt;
-
-    while (SDL_PollEvent(&evt)) {
-        if (evt.type == SDL_QUIT) quitting = true;
-
-        if (evt.type == SDL_MOUSEMOTION) {
-            transform->rotate({ evt.motion.yrel * 0.1f, evt.motion.xrel * 0.1f, 0 });
-        }
-    }
+    input.update();
+    quitting = input.isQuitting();
 
     SDL_WarpMouseInWindow(window, window_width / 2, window_height / 2);
     SDL_SetRelativeMouseMode(SDL_TRUE);
-
-    const Uint8* state = SDL_GetKeyboardState(NULL);
-
-    float speed = 0.005f;
-
-    if (state[SDL_SCANCODE_W]) transform->translate(speed * transform->forward());
-    else if (state[SDL_SCANCODE_S]) transform->translate(-speed * transform->forward());
-
-    if (state[SDL_SCANCODE_D]) transform->translate(speed * transform->right());
-    else if (state[SDL_SCANCODE_A]) transform->translate(-speed * transform->right());
-
-    if (state[SDL_SCANCODE_SPACE]) transform->translate(speed * transform->up());
-    else if (state[SDL_SCANCODE_LSHIFT]) transform->translate(-speed * transform->up());
-
     
     for (Object* obj : objects) obj->run(this);
 }

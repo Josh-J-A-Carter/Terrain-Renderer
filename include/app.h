@@ -5,6 +5,7 @@
 #include "object.h"
 #include "camera.h"
 #include "ref.h"
+#include "input.h"
 
 #include <iostream>
 #include <vector>
@@ -22,14 +23,9 @@ class Application {
         int window_height {};
 
         Shader shader {};
+        Input input {};
 
         std::vector<Object*> objects {};
-
-        // Object player {
-        //     {
-        //         new Camera()
-        //     }
-        // };
 
         ref<Camera> cam {};
         ref<Transform> transform {};
@@ -43,6 +39,8 @@ class Application {
         void run();
         void render();
         void destroy();
+
+        Input* getInput() { return &input; }
 
         bool isQuitting() { return quitting; }
         

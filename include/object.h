@@ -9,7 +9,7 @@
 
 #include <iostream>
 
-struct Application;
+class Application;
 
 class Object {
     private:

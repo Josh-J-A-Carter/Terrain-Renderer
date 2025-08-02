@@ -3,7 +3,7 @@
 
 #include "ref.h"
 
-struct Application;
+class Application;
 class Object;
 class Transform;
 
