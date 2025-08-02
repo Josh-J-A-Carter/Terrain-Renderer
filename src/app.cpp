@@ -78,7 +78,12 @@ void Application::start() {
     transform = player->getTransform();
 
     Object* mesh { new Object({ new Mesh() })};
+    mesh->getTransform()->rotate({ 90, 0, 0 });
+    mesh->getTransform()->setScale({ 20, 20, 20 });
+    mesh->getTransform()->translate({ 0, -0.5f, 0 });
     objects.push_back(mesh);
+    
+    objects.push_back(new Object({ new Mesh() }));
 
     for (Object* obj : objects) obj->start(this);
 }
@@ -103,8 +108,11 @@ void Application::render() {
     window_height = height;
     glViewport(0, 0, window_width, window_height);
     
-    glClearColor(1.0f, 0.0f, 0.0f, 1.0f);
-    glClear(GL_COLOR_BUFFER_BIT);
+    glClearColor(0.3f, 0.4f, 1.0f, 1.0f);
+    glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+
+    glEnable(GL_DEPTH_TEST);
+    glCullFace(GL_BACK);
 
     shader.use();
 

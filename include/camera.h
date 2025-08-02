@@ -6,7 +6,7 @@
 #include "component.h"
 
 class Camera : public Component {
-    float fov { 45.0f };
+    float fov { 60.0f };
     float aspect { 16.0f / 9.0f };
     
     float near { 0.1f };

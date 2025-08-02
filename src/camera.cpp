@@ -8,7 +8,7 @@
 #include <iostream>
 
 glm::mat4 Camera::getViewMatrix() {
-    return glm::lookAt((transform)->getPosition(), (transform)->getPosition() + (transform)->forward(), (transform)->up());
+    return glm::lookAt(transform->getPosition(), transform->getPosition() + transform->forward(), transform->up());
 }
 
 glm::mat4 Camera::getProjectionMatrix() {

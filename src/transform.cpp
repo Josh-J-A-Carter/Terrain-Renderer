@@ -5,6 +5,8 @@
 
 #include "transform.h"
 
+#include <iostream>
+
 
 
 void Transform::updateRotation() {
@@ -21,10 +23,7 @@ void Transform::updateRotation() {
     rightVec = glm::rotate(rightVec, glm::radians(rotation.z), forwardVec);
 
     // Finally, compute the up vector using fact that it's orthogonal
-    upVec = glm::cross(forwardVec, rightVec);
-
-    // Not sure exactly what I did wrong but let's do this
-    rightVec *= -1;
+    upVec = glm::cross(rightVec, forwardVec);
 }
 
 void Transform::setRotation(glm::vec3 newRotation) {
@@ -42,9 +41,9 @@ void Transform::rotate(glm::vec3 delta) {
 glm::mat4 Transform::getModelMatrix() {
     glm::mat4 model_matrix { 1.0f };
 
-    model_matrix = glm::scale(model_matrix, scale);
-
     model_matrix = glm::translate(model_matrix, position);
+    
+    model_matrix = glm::scale(model_matrix, scale);
 
     model_matrix = glm::rotate(model_matrix, glm::radians(rotation.x), { 1, 0, 0 });
     model_matrix = glm::rotate(model_matrix, glm::radians(rotation.y), { 0, 1, 0 });

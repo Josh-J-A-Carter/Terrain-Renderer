@@ -30,6 +30,9 @@ class Transform {
         void setRotation(glm::vec3 newRotation);
         void rotate(glm::vec3 delta);
 
+        glm::vec3 getScale() { return scale; }
+        void setScale(glm::vec3 newScale) { scale = newScale; }
+
         glm::vec3 up() { return upVec; };
         glm::vec3 forward() { return forwardVec; };
         glm::vec3 right() { return rightVec; };

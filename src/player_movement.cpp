@@ -7,7 +7,7 @@ void PlayerMovement::run(Application* app) {
 
     int mouseX, mouseY;
     if (input->mouseMovement(&mouseX, &mouseY)) {
-        transform->rotate({ mouseY * 0.1f, mouseX * 0.1f, 0 });
+        transform->rotate({ -mouseY * 0.1f, -mouseX * 0.1f, 0 });
     }
     
     float speed = 0.005f;
