@@ -8,6 +8,9 @@
 #   include <SDL2/SDL.h>
 #endif
 
+#include <chrono>
+#include <thread>
+
 #include <glad/glad.h>
 
 #include "input.h"
@@ -86,11 +89,21 @@ void Application::start() {
     objects.push_back(new Object({ new Mesh() }));
 
     for (Object* obj : objects) obj->start(this);
+
+    time_began = std::chrono::high_resolution_clock::now();
+    time_now = 0;
+    time_delta = 0;
 }
 
 void Application::run() {
     input.update();
     quitting = input.isQuitting();
+
+    // Calculate delta time
+    std::chrono::duration<double> now = std::chrono::high_resolution_clock::now() - time_began;
+
+    time_delta = now.count() - time_now;
+    time_now = now.count();
 
     SDL_WarpMouseInWindow(window, window_width / 2, window_height / 2);
     SDL_SetRelativeMouseMode(SDL_TRUE);
@@ -122,6 +135,15 @@ void Application::render() {
     for (Object* obj : objects) obj->render(this);
 
     SDL_GL_SwapWindow(window);
+
+    // Sleep until it's time for the next frame (based on desired frame rate)
+    std::chrono::duration<double> now = std::chrono::high_resolution_clock::now() - time_began;
+    double frame_time = now.count() - time_now;
+    double rest_time = expected_frame_time - frame_time;
+    if (rest_time > 0) {
+        int rest_time_ms = static_cast<int>(rest_time * 1000);
+        std::this_thread::sleep_for(std::chrono::milliseconds(rest_time_ms));
+    }
 }
 
 void Application::destroy() {

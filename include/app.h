@@ -9,6 +9,7 @@
 
 #include <iostream>
 #include <vector>
+#include <chrono>
 
 struct SDL_Window;
 
@@ -30,6 +31,12 @@ class Application {
         ref<Camera> cam {};
         ref<Transform> transform {};
 
+        std::chrono::high_resolution_clock::time_point time_began;
+        double time_now;
+        double time_delta;
+
+        double expected_frame_time { 1 / 60.0 };
+
     public:
         ~Application() {
             destroy();
@@ -46,6 +53,10 @@ class Application {
         
         SDL_Window* getWindow() { return window; }
         Shader* getActiveShader() { return &shader; }
+
+        double deltaTime() { return time_delta; }
+        double time() { return time_now; }
+        double expectedFrameTime() { return expected_frame_time; }
 
 };
 
