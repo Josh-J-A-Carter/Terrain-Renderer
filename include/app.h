@@ -7,6 +7,7 @@
 #include "ref.h"
 
 #include <iostream>
+#include <vector>
 
 struct SDL_Window;
 
@@ -22,16 +23,16 @@ class Application {
 
         Shader shader {};
 
-        Object player {
-            {
-                new Camera()
-            }
-        };
+        std::vector<Object*> objects {};
+
+        // Object player {
+        //     {
+        //         new Camera()
+        //     }
+        // };
 
         ref<Camera> cam {};
-
-
-        unsigned int VAO, VBO, EBO;
+        ref<Transform> transform {};
 
     public:
         ~Application() {
@@ -40,10 +41,14 @@ class Application {
 
         void start();
         void run();
+        void render();
         void destroy();
 
         bool isQuitting() { return quitting; }
+        
         SDL_Window* getWindow() { return window; }
+        Shader* getActiveShader() { return &shader; }
+
 };
 
 #endif

@@ -38,6 +38,8 @@ int main(int argc, char** args) {
 
 void loop(void* _) {
     app.run();
+
+    app.render();
 }
 
 #else
@@ -46,6 +48,7 @@ void loop(void* _) {
     bool quit = false;
     while (quit == false) {
         app.run();
+        app.render();
         quit = app.isQuitting();
     }
 }

@@ -3,7 +3,7 @@
 
 #include "ref.h"
 
-struct Context;
+struct Application;
 class Object;
 class Transform;
 
@@ -18,9 +18,11 @@ class Component {
             transform = trans;
         }
 
-        virtual void start(Context* context) {}
+        virtual void start(Application* app) {}
 
-        virtual void run(Context* context) {}
+        virtual void run(Application* app) {}
+
+        virtual void render(Application* app) {}
 };
 
 #endif

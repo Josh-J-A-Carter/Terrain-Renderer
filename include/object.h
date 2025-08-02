@@ -9,7 +9,7 @@
 
 #include <iostream>
 
-struct Context;
+struct Application;
 
 class Object {
     private:
@@ -34,9 +34,11 @@ class Object {
             alive = false;
         }
 
-        void start(Context* context);
+        void start(Application* app);
 
-        void run(Context* context);
+        void run(Application* app);
+
+        void render(Application* app);
 
         ref<Transform> getTransform() { return transform; };
 

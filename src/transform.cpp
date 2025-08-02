@@ -38,3 +38,17 @@ void Transform::rotate(glm::vec3 delta) {
 
     updateRotation();
 }
+
+glm::mat4 Transform::getModelMatrix() {
+    glm::mat4 model_matrix { 1.0f };
+
+    model_matrix = glm::scale(model_matrix, scale);
+
+    model_matrix = glm::translate(model_matrix, position);
+
+    model_matrix = glm::rotate(model_matrix, glm::radians(rotation.x), { 1, 0, 0 });
+    model_matrix = glm::rotate(model_matrix, glm::radians(rotation.y), { 0, 1, 0 });
+    model_matrix = glm::rotate(model_matrix, glm::radians(rotation.z), { 0, 0, 1 });
+
+    return model_matrix;
+}

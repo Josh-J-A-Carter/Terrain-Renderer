@@ -11,7 +11,8 @@
 #include <glad/glad.h>
 
 #include "shader.h"
-
+#include "camera.h"
+#include "mesh.h"
 
 
 void Application::start() {
@@ -61,54 +62,27 @@ void Application::start() {
         exit(EXIT_FAILURE);
     }
 
-    // OpenGL stuff
     glViewport(0, 0, window_width, window_height);
 
     shader.initialise("shaders/shader.vs", "shaders/shader.fs");
     shader.use();
 
-
-    // Mesh
-        // Give vertex data to GPU
-    float vertices[] = {
-        0.5f,  0.5f, 0.0f, 1.0f, 0.0f, 0.5f,  // top right
-        0.5f, -0.5f, 0.0f, 0.0f, 1.0f, 1.0f,  // bottom right
-        -0.5f, -0.5f, 0.0f, 0.0f, 0.5f, 0.0f, // bottom left
-        -0.5f,  0.5f, 0.0f, 0.5f, 0.0f, 0.5f  // top left 
-    };
-
-    unsigned int indices[] = {
-        0, 1, 3,
-        1, 2, 3
-    };
-    
-    glGenVertexArrays(1, &VAO);
-    glBindVertexArray(VAO);
-
-    glGenBuffers(1, &VBO);
-    glBindBuffer(GL_ARRAY_BUFFER, VBO);
-    glBufferData(GL_ARRAY_BUFFER, sizeof(vertices), vertices, GL_STATIC_DRAW);
-    
-    glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 6 * sizeof(float), (void*)0);
-    glEnableVertexAttribArray(0);
-
-    glVertexAttribPointer(1, 3, GL_FLOAT, GL_FALSE, 6 * sizeof(float), (void*)(3* sizeof(float)));
-    glEnableVertexAttribArray(1);
-
-    glGenBuffers(1, &EBO);
-    glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, EBO);
-    glBufferData(GL_ELEMENT_ARRAY_BUFFER, sizeof(indices), indices, GL_STATIC_DRAW); 
-
-
-
     // Scene
-    player.getTransform()->setPosition(glm::vec3(0.0f, 0.0f, 3.0f));
-    cam = player.findComponent<Camera>();
+    Object* player { new Object({ new Camera() }) };
+    player->getTransform()->setPosition(glm::vec3(0.0f, 0.0f, 3.0f));
+    objects.push_back(player);
+
+    cam = player->findComponent<Camera>();
+    transform = player->getTransform();
+
+    Object* mesh { new Object({ new Mesh() })};
+    objects.push_back(mesh);
+
+    for (Object* obj : objects) obj->start(this);
 }
 
 void Application::run() {
     SDL_Event evt;
-    ref<Transform> transform = player.getTransform();
 
     while (SDL_PollEvent(&evt)) {
         if (evt.type == SDL_QUIT) quitting = true;
@@ -134,25 +108,29 @@ void Application::run() {
     if (state[SDL_SCANCODE_SPACE]) transform->translate(speed * transform->up());
     else if (state[SDL_SCANCODE_LSHIFT]) transform->translate(-speed * transform->up());
 
+    
+    for (Object* obj : objects) obj->run(this);
+}
+
+void Application::render() {
     int width;
     int height;
-
+    
     SDL_GetWindowSize(window, &width, &height);
-
+    
     window_width = width;
     window_height = height;
     glViewport(0, 0, window_width, window_height);
-
-    // Render
+    
     glClearColor(1.0f, 0.0f, 0.0f, 1.0f);
     glClear(GL_COLOR_BUFFER_BIT);
 
     shader.use();
+
     shader.setUniform("mat_view", cam->getViewMatrix());
     shader.setUniform("mat_proj", cam->getProjectionMatrix());
 
-    glBindVertexArray(VAO);
-    glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_INT, 0);
+    for (Object* obj : objects) obj->render(this);
 
     SDL_GL_SwapWindow(window);
 }
