@@ -1,15 +1,10 @@
 #include <string>
 
 #include <iostream>
-// #include <thread>
-// #include <chrono>
 
 #ifdef __EMSCRIPTEN__
 #   include <emscripten.h>
 #   include <emscripten/html5.h>
-#   include <SDL.h>
-#else
-#   include <SDL2/SDL.h>
 #endif
 
 #include "app.h"

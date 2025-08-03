@@ -6,12 +6,15 @@
 #include "component.h"
 #include "ref.h"
 
-
 class Application;
+class Camera;
 
 class PlayerMovement : public Component {
+    private:
+        ref<Camera> camera {};
 
     public:
+        void start(Application*) override;
         void run(Application*) override;
 };
 

@@ -12,11 +12,15 @@ class Camera : public Component {
     float near { 0.1f };
     float far { 100.0f };
 
+    glm::vec3 facing { 0, 0, -1 };
+    glm::vec2 rot {};
+
     public:
         glm::mat4 getViewMatrix();
         
         glm::mat4 getProjectionMatrix();
 
+        void rotate(glm::vec2);
 };
 
 #endif

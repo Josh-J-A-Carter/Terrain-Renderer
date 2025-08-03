@@ -1,5 +1,12 @@
 #include "app.h"
 #include "player_movement.h"
+#include "camera.h"
+
+#include <iostream>
+
+void PlayerMovement::start(Application* app) {
+    camera = object->findComponent<Camera>();
+}
 
 void PlayerMovement::run(Application* app) {
     
@@ -11,11 +18,11 @@ void PlayerMovement::run(Application* app) {
     int mouseX, mouseY;
     if (input->mouseMovement(&mouseX, &mouseY)) {
 #ifdef __EMSCRIPTEN__
-        float sens =  0.1f * dt / ex;
+        float sens =  0.05f * dt / ex;
 #else
         float sens =  0.25f * dt / ex;
 #endif
-        transform->rotate({ -mouseY * sens, -mouseX * sens, 0 });
+        camera->rotate({ - mouseY * sens, -mouseX * sens });
     }
     
     float speed = 0.05f * dt / ex;
