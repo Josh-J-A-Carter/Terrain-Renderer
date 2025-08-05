@@ -17,6 +17,7 @@
 #include "shader.h"
 #include "camera.h"
 #include "mesh.h"
+#include "terrain_chunk.h"
 #include "player_movement.h"
 
 
@@ -73,6 +74,9 @@ void Application::start() {
     shader.use();
 
     // Scene
+    Object* terrain { new Object({ new TerrainChunk() })};
+    objects.push_back(terrain);
+
     Object* player { new Object({ new Camera(), new PlayerMovement() }) };
     player->getTransform()->setPosition(glm::vec3(0.0f, 0.0f, 3.0f));
     objects.push_back(player);
@@ -93,6 +97,7 @@ void Application::start() {
     time_began = std::chrono::high_resolution_clock::now();
     time_now = 0;
     time_delta = 0;
+
 }
 
 void Application::run() {

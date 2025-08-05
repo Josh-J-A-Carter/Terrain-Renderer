@@ -10,7 +10,7 @@ class Application;
 class Mesh : public Component {
     // TODO: Use instancing
 
-    private:
+    protected:
         unsigned int VAO, VBO, EBO;
         unsigned int num_vertices;
 
