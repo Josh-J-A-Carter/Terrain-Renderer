@@ -17,7 +17,7 @@
 #include "shader.h"
 #include "camera.h"
 #include "mesh.h"
-#include "terrain_chunk.h"
+#include "terrain.h"
 #include "player_movement.h"
 
 
@@ -74,12 +74,12 @@ void Application::start() {
     shader.use();
 
     // Scene
-    Object* terrain { new Object({ new TerrainChunk() })};
-    objects.push_back(terrain);
-
     Object* player { new Object({ new Camera(), new PlayerMovement() }) };
     player->getTransform()->setPosition(glm::vec3(0.0f, 0.0f, 3.0f));
     objects.push_back(player);
+
+    Object* terrain { new Object({ new Terrain(2, player->getTransform()) })};
+    objects.push_back(terrain);
 
     cam = player->findComponent<Camera>();
     transform = player->getTransform();
