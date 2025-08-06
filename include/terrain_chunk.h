@@ -17,7 +17,11 @@ class TerrainChunk : public Component {
         const static unsigned int num_vertices { (MESH_SIZE + 1) * (MESH_SIZE + 1) };
         const static unsigned int num_indices { 6 * MESH_SIZE * MESH_SIZE };
 
+        glm::vec3 color {};
+
     public:
+        TerrainChunk(glm::vec3 color) : color { color } {}
+
         void start(Application*) override;
         void render(Application*) override;
 };

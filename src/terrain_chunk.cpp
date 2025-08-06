@@ -72,6 +72,7 @@ void TerrainChunk::start(Application* app) {
 
 void TerrainChunk::render(Application* app) {
     app->getActiveShader()->setUniform("mat_modl", transform->getModelMatrix());
+    app->getActiveShader()->setUniform("terrain_color", color);
 
     glBindVertexArray(VAO);
     glDrawElements(GL_TRIANGLES, num_indices, GL_UNSIGNED_INT, 0);

@@ -3,6 +3,8 @@
 
 #include <vector>
 
+#include <glm/glm.hpp>
+
 #include "object.h"
 #include "component.h"
 #include "ref.h"
@@ -17,7 +19,19 @@ class Terrain : public Component {
         ref<Transform> playerTransform {};
         std::vector<Object*> chunks {};
 
+        std::vector<glm::vec3> colors {
+            { 1, 0, 0 }, { 0, 1, 0 }, { 0, 0, 1 },
+            { 1, 1, 0 }, { 0, 1, 1 }, { 1, 0, 1 },
+            { 1, 1, 1 }, { 0, 0, 0 }, { 0.5, 0.5, 0.5 }
+        };
+
         int radius {};
+
+        // Index of the central chunk, in the vector "chunks"
+        int central_chunk {};
+
+        void updateChunks();
+        glm::ivec3 worldToChunkPos(glm::vec3);
 
     public:
         Terrain(int radius, ref<Transform> playerTransform) {
@@ -25,6 +39,8 @@ class Terrain : public Component {
             this->playerTransform = playerTransform;
 
             int num_chunks { (2 * radius - 1) * (2 * radius - 1) };
+            central_chunk = num_chunks / 2;
+
             for (int chunk = 0 ; chunk < num_chunks ; chunk += 1) {
                 int row = chunk / (2 * radius - 1);
                 int col = chunk % (2 * radius - 1);
@@ -33,7 +49,7 @@ class Terrain : public Component {
                 int y = 0;
                 int z = (col - radius / 2) * MESH_SIZE;
 
-                Object* obj = new Object({ new TerrainChunk() });
+                Object* obj = new Object({ new TerrainChunk(colors[chunk]) });
                 obj->getTransform()->setPosition({ x, y, z });
                 chunks.push_back(obj);
             }
