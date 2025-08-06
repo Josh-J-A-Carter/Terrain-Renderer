@@ -78,7 +78,7 @@ void Application::start() {
     player->getTransform()->setPosition(glm::vec3(0.0f, 0.0f, 3.0f));
     objects.push_back(player);
 
-    Object* terrain { new Object({ new Terrain(2, player->getTransform()) })};
+    Object* terrain { new Object({ new Terrain(3, player->getTransform()) })};
     objects.push_back(terrain);
 
     cam = player->findComponent<Camera>();

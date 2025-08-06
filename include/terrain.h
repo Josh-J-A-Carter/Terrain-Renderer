@@ -5,6 +5,8 @@
 
 #include <glm/glm.hpp>
 
+#include <experimental/random>
+
 #include "object.h"
 #include "component.h"
 #include "ref.h"
@@ -12,6 +14,8 @@
 
 class Application;
 class Transform;
+
+const int NO_RELOAD_RADIUS = 1;
 
 class Terrain : public Component {
 
@@ -22,7 +26,11 @@ class Terrain : public Component {
         std::vector<glm::vec3> colors {
             { 1, 0, 0 }, { 0, 1, 0 }, { 0, 0, 1 },
             { 1, 1, 0 }, { 0, 1, 1 }, { 1, 0, 1 },
-            { 1, 1, 1 }, { 0, 0, 0 }, { 0.5, 0.5, 0.5 }
+            { 1, 1, 1 }, { 0, 0, 0 }, { 0.5, 0.5, 0.5 },
+            { 0.5, 1, 0.5 }, { 1, 1, 0.5 }, { 0.5, 1, 1 },
+            { 1, 0.5, 1 }, { 1, 0.5, 0.5 }, { 0.5, 0.5, 1 },
+            { 0.5, 0, 0.5 }, { 0.5, 0.5, 0 }, { 1, 0.5, 0 },
+            { 0.5, 1, 0 }, { 1, 0, 0.5 }, { 0.5, 0, 1 }
         };
 
         int radius {};
@@ -45,11 +53,11 @@ class Terrain : public Component {
                 int row = chunk / (2 * radius - 1);
                 int col = chunk % (2 * radius - 1);
 
-                int x = (row - radius / 2) * MESH_SIZE;
+                int x = (row - radius + 1) * MESH_SIZE;
                 int y = 0;
-                int z = (col - radius / 2) * MESH_SIZE;
+                int z = (col - radius + 1) * MESH_SIZE;
 
-                Object* obj = new Object({ new TerrainChunk(colors[chunk]) });
+                Object* obj = new Object({ new TerrainChunk(colors[std::experimental::randint(0, static_cast<int>(colors.size()))]) });
                 obj->getTransform()->setPosition({ x, y, z });
                 chunks.push_back(obj);
             }
