@@ -70,8 +70,17 @@ void Application::start() {
 
     glViewport(0, 0, window_width, window_height);
 
-    shader.initialise("shaders/shader.vs", "shaders/shader.fs");
-    shader.use();
+    Shader* defaultShader = new Shader(ShaderID::DEFAULT);
+    defaultShader->initialise("shaders/default.vs", "shaders/default.fs");
+    shaders.push_back(defaultShader);
+
+    Shader* terrainShader = new Shader(ShaderID::TERRAIN);
+    terrainShader->initialise("shaders/terrain.vs", "shaders/terrain.fs");
+    shaders.push_back(terrainShader);
+
+    Shader* rngShader = new Shader(ShaderID::RNG);
+    rngShader->initialise("shaders/rng.vs", "shaders/rng.fs");
+    shaders.push_back(rngShader);
 
     // Scene
     Object* player { new Object({ new Camera(), new PlayerMovement() }) };
@@ -84,13 +93,13 @@ void Application::start() {
     cam = player->findComponent<Camera>();
     transform = player->getTransform();
 
-    Object* mesh { new Object({ new Mesh() })};
-    mesh->getTransform()->rotate({ 90, 0, 0 });
-    mesh->getTransform()->setScale({ 20, 20, 20 });
-    mesh->getTransform()->translate({ 0, -0.5f, 0 });
-    objects.push_back(mesh);
+    // Object* mesh { new Object({ new Mesh() })};
+    // mesh->getTransform()->rotate({ 90, 0, 0 });
+    // mesh->getTransform()->setScale({ 20, 20, 20 });
+    // mesh->getTransform()->translate({ 0, -0.5f, 0 });
+    // objects.push_back(mesh);
     
-    objects.push_back(new Object({ new Mesh() }));
+    // objects.push_back(new Object({ new Mesh() }));
 
     for (Object* obj : objects) obj->start(this);
 
@@ -132,10 +141,9 @@ void Application::render() {
     glEnable(GL_DEPTH_TEST);
     glCullFace(GL_BACK);
 
-    shader.use();
-
-    shader.setUniform("mat_view", cam->getViewMatrix());
-    shader.setUniform("mat_proj", cam->getProjectionMatrix());
+    setActiveShader(ShaderID::DEFAULT);
+    activeShader->setUniform("mat_view", cam->getViewMatrix());
+    activeShader->setUniform("mat_proj", cam->getProjectionMatrix());
 
     for (Object* obj : objects) obj->render(this);
 
@@ -154,4 +162,18 @@ void Application::render() {
 void Application::destroy() {
     SDL_DestroyWindow(window);
     SDL_Quit();
+}
+
+void Application::setActiveShader(ShaderID identifier) {
+    if (activeShader != nullptr && activeShader->getIdentifier() == identifier) return;
+
+    for (Shader* shader : shaders) {
+        if (shader->getIdentifier() == identifier) {
+            activeShader = shader;
+            activeShader->use();
+            activeShader->setUniform("mat_view", cam->getViewMatrix());
+            activeShader->setUniform("mat_proj", cam->getProjectionMatrix());
+            return;
+        }
+    }
 }

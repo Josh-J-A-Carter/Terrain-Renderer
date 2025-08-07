@@ -3,7 +3,6 @@
 precision highp float;
 
 
-in vec4 f_col;
 in vec3 f_normal;
 
 out vec4 fragColor;

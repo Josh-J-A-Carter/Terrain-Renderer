@@ -12,6 +12,7 @@
 #include <chrono>
 
 struct SDL_Window;
+enum ShaderID;
 
 const int LOGICAL_WIDTH = 1920;
 const int LOGICAL_HEIGHT = 1080;
@@ -23,7 +24,8 @@ class Application {
         int window_width {};
         int window_height {};
 
-        Shader shader {};
+        std::vector<Shader*> shaders {};
+        Shader* activeShader { nullptr };
         Input input {};
 
         std::vector<Object*> objects {};
@@ -52,7 +54,9 @@ class Application {
         bool isQuitting() { return quitting; }
         
         SDL_Window* getWindow() { return window; }
-        Shader* getActiveShader() { return &shader; }
+
+        void setActiveShader(ShaderID);
+        Shader* getActiveShader() { return activeShader; }
 
         double deltaTime() { return time_delta; }
         double time() { return time_now; }
