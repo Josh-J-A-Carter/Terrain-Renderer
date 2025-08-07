@@ -25,7 +25,7 @@ void PlayerMovement::run(Application* app) {
         camera->rotate({ - mouseY * sens, -mouseX * sens });
     }
     
-    float speed = 0.05f * dt / ex;
+    float speed = 5 * 0.05f * dt / ex;
     if (input->keyDown(SDL_SCANCODE_W)) transform->translate(speed * transform->forward());
     else if (input->keyDown(SDL_SCANCODE_S)) transform->translate(-speed * transform->forward());
 
