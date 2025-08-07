@@ -42,6 +42,8 @@ class Application {
     public:
         ~Application() {
             destroy();
+
+            for (Object* obj : objects) delete obj;
         }
 
         void start();
