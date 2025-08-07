@@ -17,6 +17,7 @@
 #include "shader.h"
 #include "camera.h"
 #include "mesh.h"
+#include "renderer.h"
 #include "terrain.h"
 #include "player_movement.h"
 
@@ -84,7 +85,7 @@ void Application::start() {
 
     // Scene
     Object* player { new Object({ new Camera(), new PlayerMovement() }) };
-    player->getTransform()->setPosition(glm::vec3(0.0f, 0.0f, 3.0f));
+    player->getTransform()->setPosition(glm::vec3(0.0f, 1.0f, 3.0f));
     objects.push_back(player);
 
     Object* terrain { new Object({ new Terrain(3, player->getTransform()) })};
@@ -93,14 +94,26 @@ void Application::start() {
     cam = player->findComponent<Camera>();
     transform = player->getTransform();
 
-    // Object* mesh { new Object({ new Mesh() })};
-    // mesh->getTransform()->rotate({ 90, 0, 0 });
-    // mesh->getTransform()->setScale({ 20, 20, 20 });
-    // mesh->getTransform()->translate({ 0, -0.5f, 0 });
-    // objects.push_back(mesh);
-    
-    // objects.push_back(new Object({ new Mesh() }));
+    float vertices[] = {
+        0.5f,  0.5f, 0.0f, 1.0f, 0.0f, 0.5f,  // top right
+        0.5f, -0.5f, 0.0f, 0.0f, 1.0f, 1.0f,  // bottom right
+        -0.5f, -0.5f, 0.0f, 0.0f, 0.5f, 0.0f, // bottom left
+        -0.5f,  0.5f, 0.0f, 0.5f, 0.0f, 0.5f  // top left
+    };
 
+    unsigned int indices[] { 0, 1, 3,     1, 2, 3 };
+
+    Mesh* quad = new Mesh(
+        vertices, 4,
+        indices, 6,
+        { 3, 3 }
+    );
+
+    Object* obj1 { new Object({ new Renderer(quad, ShaderID::DEFAULT, {}) })};
+    obj1->getTransform()->setScale({ 20, 20, 20 });
+    obj1->getTransform()->translate({ 0, 0.5f, 0 });
+    objects.push_back(obj1);
+    
     for (Object* obj : objects) obj->start(this);
 
     time_began = std::chrono::high_resolution_clock::now();

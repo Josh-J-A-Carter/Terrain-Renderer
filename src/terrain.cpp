@@ -10,6 +10,7 @@
 #include <stdlib.h>
 
 #include <vector>
+#include <iostream>
 
 void Terrain::start(Application* app) {
     for (Object* chunk : chunks) chunk->start(app);
@@ -62,7 +63,14 @@ void Terrain::generateMesh() {
         indices[6 * quad + 5] = vert_index + MESH_SIZE + 1;
     }
 
-    chunkMesh = new Mesh(vertices, indices, num_vertices, num_indices);
+    chunkMesh = new Mesh(
+        // verts
+        vertices, num_vertices,
+        // indices
+        indices, num_indices,
+        // attributes
+        { 3 }
+    );
 }
 
 void Terrain::generateChunks() {
