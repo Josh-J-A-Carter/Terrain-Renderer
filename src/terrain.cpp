@@ -38,9 +38,9 @@ void Terrain::generateMesh() {
         int y = 0;
         int z = vert / (MESH_SIZE + 1) - MESH_SIZE / 2;
 
-        vertices[3 * vert + 0] = x;
-        vertices[3 * vert + 1] = y;
-        vertices[3 * vert + 2] = z;
+        vertices[3 * vert + 0] = x * VERTEX_SPACING;
+        vertices[3 * vert + 1] = y * VERTEX_SPACING;
+        vertices[3 * vert + 2] = z * VERTEX_SPACING;
     }
 
     // List vertices that form triangles
@@ -92,9 +92,9 @@ void Terrain::generateChunks() {
         int row = chunk / (2 * radius - 1);
         int col = chunk % (2 * radius - 1);
 
-        int x = (row - radius + 1) * MESH_SIZE;
-        int y = 0;
-        int z = (col - radius + 1) * MESH_SIZE;
+        float x = (row - radius + 1) * MESH_SIZE * VERTEX_SPACING;
+        float y = 0 * VERTEX_SPACING;
+        float z = (col - radius + 1) * MESH_SIZE * VERTEX_SPACING;
 
         glm::vec3 color = colors[std::experimental::randint(0, (int) colors.size())];
         Object* obj = new Object({ new Renderer(chunkMesh, ShaderID::TERRAIN, color) });
@@ -119,17 +119,17 @@ void Terrain::updateChunks() {
         int row = chunk / (2 * radius - 1);
         int col = chunk % (2 * radius - 1);
 
-        int x = (p_pos.x + row - radius + 1) * MESH_SIZE;
-        int y = 0;
-        int z = (p_pos.z + col - radius + 1) * MESH_SIZE;
+        float x = (p_pos.x + row - radius + 1) * MESH_SIZE * VERTEX_SPACING;
+        float y = 0 * VERTEX_SPACING;
+        float z = (p_pos.z + col - radius + 1) * MESH_SIZE * VERTEX_SPACING;
 
         chunks[chunk]->getTransform()->setPosition({ x, y, z });
     }
 }
 
 glm::ivec3 Terrain::worldToChunkPos(glm::vec3 worldPos) {
-    int px = static_cast<int>(worldPos.x);
-    int pz = static_cast<int>(worldPos.z);
+    int px = static_cast<int>(worldPos.x / VERTEX_SPACING);
+    int pz = static_cast<int>(worldPos.z / VERTEX_SPACING);
     if (px >= 0) px = (px + MESH_SIZE / 2) / MESH_SIZE;
     else px = (px - MESH_SIZE / 2) / MESH_SIZE;
 
