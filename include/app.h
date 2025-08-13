@@ -64,6 +64,9 @@ class Application {
         double time() { return time_now; }
         double expectedFrameTime() { return expected_frame_time; }
 
+        int width() { return window_width; }
+        int height() { return window_height; }
+
 };
 
 #endif

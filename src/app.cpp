@@ -114,21 +114,6 @@ void Application::start() {
     obj1->getTransform()->translate({ 0, 0.5f, 0 });
     objects.push_back(obj1);
 
-    float v[] = {
-        1.0f,  1.0f, 0.0f, 1.0f, 1.0f,  // top right
-        1.0f, -1.0f, 0.0f, 1.0f, 0.0f,  // bottom right
-        -1.0f, -1.0f, 0.0f, 0.0f, 0.0f, // bottom left
-        -1.0f,  1.0f, 0.0f, 0.0f, 1.0f,  // top left
-    };
-
-    Mesh* quaduv = new Mesh(
-        v, 4,
-        indices, 6,
-        { 3, 2 }
-    );
-
-    objects.push_back(new Object({ new Renderer(quaduv, ShaderID::RNG, {}) }));
-    
     for (Object* obj : objects) obj->start(this);
 
     time_began = std::chrono::high_resolution_clock::now();

@@ -4,6 +4,7 @@ precision highp float;
 
 
 in vec3 f_normal;
+in vec2 f_uv;
 
 out vec4 fragColor;
 
@@ -17,5 +18,6 @@ void main() {
     float light = dot(f_normal, dir);
     if (light < 0.0) light = 0.0;
     light += 0.1;
-    fragColor = vec4(terrain_color.xyz * light, 1.0f);
+    // fragColor = vec4(terrain_color.xyz * light, 1.0f);
+    fragColor = vec4(f_uv.x, f_uv.y, 0.0f, 1.0f);
 }

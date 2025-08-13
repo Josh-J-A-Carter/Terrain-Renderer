@@ -10,5 +10,5 @@ out vec2 f_uv;
 void main() {
     f_uv = v_uv;
 
-    // gl_Position = vec4(v_pos.xyz, 1.0f);
+    gl_Position = vec4(v_pos.xyz, 1.0f);
 }

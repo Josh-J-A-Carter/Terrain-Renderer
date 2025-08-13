@@ -28,6 +28,7 @@ class Shader {
 
         void setUniform(std::string, glm::mat4);
         void setUniform(std::string, int);
+        void setUniform(std::string, unsigned int);
         void setUniform(std::string, float);
         void setUniform(std::string, glm::vec3);
 };

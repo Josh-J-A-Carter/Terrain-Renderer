@@ -22,6 +22,12 @@ class Terrain : public Component {
         ref<Transform> playerTransform {};
         std::vector<Object*> chunks {};
 
+        unsigned int height_data_buffer {};
+        unsigned int height_data_texture {};
+        int distinct_vert_width {};
+        Mesh* quadMesh {};
+        Object* quad {};
+
         Mesh* chunkMesh {};
         int radius {};
 
@@ -44,7 +50,11 @@ class Terrain : public Component {
         }
 
         ~Terrain() {
+            delete quad;
+            delete quadMesh;
+
             for (Object* chunk : chunks) delete chunk;
+            delete chunkMesh;
         }
 
         void start(Application*) override;

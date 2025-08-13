@@ -5,6 +5,8 @@
 #include "mesh.h"
 #include "renderer.h"
 
+#include <glad/glad.h>
+
 #include <experimental/random>
 
 #include <stdlib.h>
@@ -17,6 +19,16 @@ void Terrain::start(Application* app) {
 }
 
 void Terrain::render(Application* app) {
+    glViewport(0, 0, distinct_vert_width, distinct_vert_width);
+    glBindFramebuffer(GL_FRAMEBUFFER, height_data_buffer);
+    quad->render(app);
+    glViewport(0, 0, app->width(), app->height());
+    glBindFramebuffer(GL_FRAMEBUFFER, 0);
+
+    app->setActiveShader(ShaderID::TERRAIN);
+    app->getActiveShader()->setUniform("height_data", 0);
+    glActiveTexture(GL_TEXTURE0);
+    glBindTexture(GL_TEXTURE_2D, height_data_texture);
     for (Object* chunk : chunks) chunk->render(app);
 }
 
@@ -31,16 +43,22 @@ void Terrain::generateMesh() {
     const unsigned int num_indices { 6 * MESH_SIZE * MESH_SIZE };
 
     // Create the vertex array
-    float vertices[num_vertices * 3];
+    float vertices[num_vertices * 5];
 
     for (int vert = 0 ; vert < num_vertices ; vert += 1) {
         int x = vert % (MESH_SIZE + 1) - MESH_SIZE / 2;
         int y = 0;
         int z = vert / (MESH_SIZE + 1) - MESH_SIZE / 2;
 
-        vertices[3 * vert + 0] = x * VERTEX_SPACING;
-        vertices[3 * vert + 1] = y * VERTEX_SPACING;
-        vertices[3 * vert + 2] = z * VERTEX_SPACING;
+        float u = float(vert % (MESH_SIZE + 1)) / (MESH_SIZE + 1);
+        float v = float(vert / (MESH_SIZE + 1)) / (MESH_SIZE + 1);
+
+        vertices[5 * vert + 0] = x * VERTEX_SPACING;
+        vertices[5 * vert + 1] = y * VERTEX_SPACING;
+        vertices[5 * vert + 2] = z * VERTEX_SPACING;
+
+        vertices[5 * vert + 3] = u;
+        vertices[5 * vert + 4] = v;
     }
 
     // List vertices that form triangles
@@ -68,9 +86,44 @@ void Terrain::generateMesh() {
         vertices, num_vertices,
         // indices
         indices, num_indices,
-        // attributes
-        { 3 }
+        // attributes - 3d pos + uv
+        { 3, 2 }
     );
+
+    // Quad for rendering height data to
+    float vert[] = {
+        1.0f,  1.0f, 0.0f, 1.0f, 1.0f,  // top right
+        1.0f, -1.0f, 0.0f, 1.0f, 0.0f,  // bottom right
+        -1.0f, -1.0f, 0.0f, 0.0f, 0.0f, // bottom left
+        -1.0f,  1.0f, 0.0f, 0.0f, 1.0f,  // top left
+    };
+
+    unsigned int ind[] { 0, 1, 3,     1, 2, 3 };
+
+    quadMesh = new Mesh(
+        vert, 4,
+        ind, 6,
+        // 3d pos + uv
+        { 3, 2 }
+    );
+
+    quad = new Object({ new Renderer(quadMesh, ShaderID::RNG, {}) });
+
+    // Frame buffer + texture - for storing height data!
+    glGenFramebuffers(1, &height_data_buffer);
+    glBindFramebuffer(GL_FRAMEBUFFER, height_data_buffer);
+
+    glGenTextures(1, &height_data_texture);
+    glBindTexture(GL_TEXTURE_2D, height_data_texture);
+    distinct_vert_width = (2 * radius - 1) * MESH_SIZE + 1; // # of UNREPEATED vertices in combined mesh of all chunks
+    glTexImage2D(GL_TEXTURE_2D, 0, GL_RGB, distinct_vert_width, distinct_vert_width, 0, GL_RGB, GL_UNSIGNED_BYTE, 0);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
+
+    glFramebufferTexture(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, height_data_texture, 0);
+
+    glBindTexture(GL_TEXTURE_2D, 0);
+    glBindFramebuffer(GL_FRAMEBUFFER, 0);
 }
 
 void Terrain::generateChunks() {
