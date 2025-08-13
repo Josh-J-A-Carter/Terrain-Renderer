@@ -10,7 +10,7 @@ out vec4 fragColor;
 
 
 uniform vec3 terrain_color;
-
+uniform sampler2D height_data;
 
 void main() {
     vec3 dir = vec3(0, -0.25, -1);
@@ -18,6 +18,8 @@ void main() {
     float light = dot(f_normal, dir);
     if (light < 0.0) light = 0.0;
     light += 0.1;
-    // fragColor = vec4(terrain_color.xyz * light, 1.0f);
-    fragColor = vec4(f_uv.x, f_uv.y, 0.0f, 1.0f);
+    fragColor = vec4(terrain_color.xyz * light, 1.0f);
+    // fragColor = vec4(f_uv.x, f_uv.y, 0.0f, 1.0f);
+    // float val = texture(height_data, f_uv).x;
+    // fragColor = vec4(val, val, val, 1.0f);
 }

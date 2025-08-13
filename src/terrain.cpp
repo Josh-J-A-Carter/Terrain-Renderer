@@ -15,21 +15,32 @@
 #include <iostream>
 
 void Terrain::start(Application* app) {
-    for (Object* chunk : chunks) chunk->start(app);
-}
-
-void Terrain::render(Application* app) {
     glViewport(0, 0, distinct_vert_width, distinct_vert_width);
     glBindFramebuffer(GL_FRAMEBUFFER, height_data_buffer);
     quad->render(app);
     glViewport(0, 0, app->width(), app->height());
     glBindFramebuffer(GL_FRAMEBUFFER, 0);
 
+    for (Object* chunk : chunks) chunk->start(app);
+}
+
+void Terrain::render(Application* app) {
     app->setActiveShader(ShaderID::TERRAIN);
     app->getActiveShader()->setUniform("height_data", 0);
     glActiveTexture(GL_TEXTURE0);
     glBindTexture(GL_TEXTURE_2D, height_data_texture);
-    for (Object* chunk : chunks) chunk->render(app);
+
+    app->getActiveShader()->setUniform("chunk_radius", radius);
+
+    for (int chunk = 0 ; chunk < chunks.size() ; chunk += 1) {
+        int row = chunk / (2 * radius - 1);
+        int col = chunk % (2 * radius - 1);
+
+        app->getActiveShader()->setUniform("chunk_x", row);
+        app->getActiveShader()->setUniform("chunk_z", col);
+
+        chunks[chunk]->render(app);
+    }
 }
 
 void Terrain::run(Application* app) {
@@ -50,8 +61,10 @@ void Terrain::generateMesh() {
         int y = 0;
         int z = vert / (MESH_SIZE + 1) - MESH_SIZE / 2;
 
-        float u = float(vert % (MESH_SIZE + 1)) / (MESH_SIZE + 1);
-        float v = float(vert / (MESH_SIZE + 1)) / (MESH_SIZE + 1);
+        // Divid by MESH_SIZE, not MESH_SIZE + 1,
+        // otherwise the edges of the chunk won't be mapped to u = 1 and v = 1.
+        float u = float(vert % (MESH_SIZE + 1)) / MESH_SIZE;
+        float v = float(vert / (MESH_SIZE + 1)) / MESH_SIZE;
 
         vertices[5 * vert + 0] = x * VERTEX_SPACING;
         vertices[5 * vert + 1] = y * VERTEX_SPACING;

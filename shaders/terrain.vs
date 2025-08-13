@@ -14,12 +14,21 @@ uniform mat4 mat_proj;
 
 uniform sampler2D height_data;
 
+uniform int chunk_radius;
+uniform int chunk_x;
+uniform int chunk_z;
+
 void main() {
     vec4 world_pos = mat_modl * vec4(v_pos.x, v_pos.y, v_pos.z, 1.0f);
     float x = world_pos.x;
     float z = world_pos.z;
-    float y = texture(height_data, v_uv).x * 2.0f;
-    f_uv = v_uv;
+    // Map UV for this chunk segment, into the entire grid of chunks
+    float num_chunks = float(2 * chunk_radius - 1);
+    vec2 uv = v_uv / num_chunks;
+    uv = uv + vec2(float(chunk_x) / num_chunks, float(chunk_z) / num_chunks);
+
+    float y = texture(height_data, uv).x * 1.0f;
+    f_uv = uv;
     
     // float y = sin(x + sin(z + 0.1 * sin(x)));
 
