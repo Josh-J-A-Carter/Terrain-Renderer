@@ -15,21 +15,17 @@
 #include <iostream>
 
 void Terrain::start(Application* app) {
-    glViewport(0, 0, distinct_vert_width, distinct_vert_width);
-    glBindFramebuffer(GL_FRAMEBUFFER, height_data_buffer);
-    quad->render(app);
-    glViewport(0, 0, app->width(), app->height());
-    glBindFramebuffer(GL_FRAMEBUFFER, 0);
+    refreshHeightData(app);
 
     for (Object* chunk : chunks) chunk->start(app);
 }
 
 void Terrain::render(Application* app) {
     app->setActiveShader(ShaderID::TERRAIN);
-    app->getActiveShader()->setUniform("height_data", 0);
+    
     glActiveTexture(GL_TEXTURE0);
     glBindTexture(GL_TEXTURE_2D, height_data_texture);
-
+    app->getActiveShader()->setUniform("height_data", 0);
     app->getActiveShader()->setUniform("chunk_radius", radius);
 
     for (int chunk = 0 ; chunk < chunks.size() ; chunk += 1) {
@@ -44,7 +40,7 @@ void Terrain::render(Application* app) {
 }
 
 void Terrain::run(Application* app) {
-    updateChunks();
+    updateChunks(app);
     
     for (Object* chunk : chunks) chunk->run(app);
 }
@@ -171,7 +167,7 @@ void Terrain::generateChunks() {
     }
 }
 
-void Terrain::updateChunks() {
+void Terrain::updateChunks(Application* app) {
     // Has the player moved sufficiently from the center of chunks that they need to be reloaded?
     glm::ivec3 p_pos { worldToChunkPos(playerTransform->getPosition()) };
     glm::ivec3 c_pos { worldToChunkPos(chunks[central_chunk]->getTransform()->getPosition()) };
@@ -191,6 +187,20 @@ void Terrain::updateChunks() {
 
         chunks[chunk]->getTransform()->setPosition({ x, y, z });
     }
+
+    refreshHeightData(app);
+}
+
+void Terrain::refreshHeightData(Application* app) {
+    glViewport(0, 0, distinct_vert_width, distinct_vert_width);
+    glBindFramebuffer(GL_FRAMEBUFFER, height_data_buffer);
+    glm::ivec3 chunk_centre { worldToChunkPos(chunks[central_chunk]->getTransform()->getPosition()) };
+    app->setActiveShader(ShaderID::RNG);
+    app->getActiveShader()->setUniform("chunk_diameter", 2 * radius - 1);
+    app->getActiveShader()->setUniform("chunk_centre", glm::ivec2(chunk_centre.x, chunk_centre.z));
+    quad->render(app);
+    glViewport(0, 0, app->width(), app->height());
+    glBindFramebuffer(GL_FRAMEBUFFER, 0);
 }
 
 glm::ivec3 Terrain::worldToChunkPos(glm::vec3 worldPos) {

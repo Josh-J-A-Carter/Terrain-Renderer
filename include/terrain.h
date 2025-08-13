@@ -34,7 +34,8 @@ class Terrain : public Component {
         // Index of the central chunk, in the vector "chunks"
         int central_chunk {};
 
-        void updateChunks();
+        void updateChunks(Application*);
+        void refreshHeightData(Application*);
         glm::ivec3 worldToChunkPos(glm::vec3);
 
         void generateChunks();

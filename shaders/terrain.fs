@@ -20,6 +20,12 @@ void main() {
     light += 0.1;
     fragColor = vec4(terrain_color.xyz * light, 1.0f);
     // fragColor = vec4(f_uv.x, f_uv.y, 0.0f, 1.0f);
+
+    // uv
+    // vec2 val = texture(height_data, f_uv).xy;
+    // fragColor = vec4(val.xy, 0.0f, 1.0f);
+
+    // raw noise
     // float val = texture(height_data, f_uv).x;
     // fragColor = vec4(val, val, val, 1.0f);
 }

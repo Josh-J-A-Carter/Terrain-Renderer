@@ -27,7 +27,8 @@ void main() {
     vec2 uv = v_uv / num_chunks;
     uv = uv + vec2(float(chunk_x) / num_chunks, float(chunk_z) / num_chunks);
 
-    float y = texture(height_data, uv).x * 1.0f;
+    float y = texture(height_data, uv).x * 10.0f;
+    // float y = 0.0f;
     f_uv = uv;
     
     // float y = sin(x + sin(z + 0.1 * sin(x)));

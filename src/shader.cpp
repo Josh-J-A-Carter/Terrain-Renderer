@@ -77,7 +77,7 @@ void Shader::setUniform(std::string name, int val) {
 
 void Shader::setUniform(std::string name, unsigned int val) {
     unsigned int loc = glGetUniformLocation(program, name.c_str());
-    glUniform1i(loc, val);
+    glUniform1ui(loc, val);
 }
 
 void Shader::setUniform(std::string name, float val) {
@@ -89,3 +89,9 @@ void Shader::setUniform(std::string name, glm::vec3 vec) {
     unsigned int loc = glGetUniformLocation(program, name.c_str());
     glUniform3fv(loc, 1, &vec[0]);
 }
+
+void Shader::setUniform(std::string name, glm::ivec2 vec) {
+    unsigned int loc = glGetUniformLocation(program, name.c_str());
+    glUniform2iv(loc, 1, &vec[0]);
+}
+
