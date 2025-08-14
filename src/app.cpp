@@ -88,38 +88,18 @@ void Application::start() {
     player->getTransform()->setPosition(glm::vec3(0.0f, 1.0f, 3.0f));
     objects.push_back(player);
 
-    Object* terrain { new Object({ new Terrain(3, player->getTransform()) })};
+    Object* terrain { new Object({ new Terrain(10, player->getTransform()) })};
     objects.push_back(terrain);
 
     cam = player->findComponent<Camera>();
     transform = player->getTransform();
 
-    float vertices[] = {
-        0.5f,  0.5f, 0.0f, 1.0f, 0.0f, 0.5f,  // top right
-        0.5f, -0.5f, 0.0f, 0.0f, 1.0f, 1.0f,  // bottom right
-        -0.5f, -0.5f, 0.0f, 0.0f, 0.5f, 0.0f, // bottom left
-        -0.5f,  0.5f, 0.0f, 0.5f, 0.0f, 0.5f  // top left
-    };
-
-    unsigned int indices[] { 0, 1, 3,     1, 2, 3 };
-
-    Mesh* quad = new Mesh(
-        vertices, 4,
-        indices, 6,
-        { 3, 3 }
-    );
-
-    Object* obj1 { new Object({ new Renderer(quad, ShaderID::DEFAULT, {}) })};
-    obj1->getTransform()->setScale({ 20, 20, 20 });
-    obj1->getTransform()->translate({ 0, 0.5f, 0 });
-    objects.push_back(obj1);
-
+    // Set up
     for (Object* obj : objects) obj->start(this);
 
     time_began = std::chrono::high_resolution_clock::now();
     time_now = 0;
     time_delta = 0;
-
 }
 
 void Application::run() {

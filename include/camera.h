@@ -9,8 +9,8 @@ class Camera : public Component {
     float fov { 60.0f };
     float aspect { 16.0f / 9.0f };
     
-    float near { 0.1f };
-    float far { 100.0f };
+    float near { 0.3f };
+    float far { 500.0f };
 
     glm::vec3 facing { 0, 0, -1 };
     glm::vec2 rot {};

@@ -15,17 +15,25 @@ uniform sampler2D height_data;
 
 
 void main() {
-    vec3 dir = vec3(0, -0.5, -1);
+    ////// Basic lighting model
+    const vec3 dir = vec3(0, -1, -0.5);
+
+    const vec4 lowerCol = vec4(0.4, 0.3, 0.2, 1.0);
+    const vec4 upperCol = vec4(0.9, 1.0, 1.0, 1.0f);
 
     float light = dot(normalize(f_normal), dir);
     if (light < 0.0) light = 0.0;
     light += 0.1;
-    // fragColor = vec4(terrain_color.xyz * light, 1.0f);
-    fragColor = vec4(vec3(0.8, 0.6, 0.4) * light, 1.0f);
-    // fragColor = vec4(f_uv.x, f_uv.y, 0.0f, 1.0f);
+    
+    float height = texture(height_data, f_uv).x;
+    fragColor = vec4(mix(lowerCol, upperCol, height * height).xyz * light, 1.0f);
 
-    vec3 n = normalize(f_normal);
-    fragColor = vec4(n.x, n.y, n.z, 1.0f);
+
+    ////// Debugging
+
+    // normals
+    // vec3 n = normalize(f_normal);
+    // fragColor = vec4(n.x, n.y, n.z, 1.0f);
 
     // uv
     // vec2 val = texture(height_data, f_uv).xy;
