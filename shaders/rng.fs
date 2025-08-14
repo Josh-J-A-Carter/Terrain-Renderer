@@ -77,7 +77,7 @@ float perlin(float x_in, float y_in, float freq) {
 }
 
 void main() {
-    float noise = 0.15f;
+    float noise = 0.2f;
     float freq = 1.0f;
     float ampl = 1.0f;
 

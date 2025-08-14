@@ -19,7 +19,7 @@ void main() {
     const vec3 dir = vec3(0, -1, -0.5);
 
     const vec4 lowerCol = vec4(0.4, 0.3, 0.2, 1.0);
-    const vec4 upperCol = vec4(0.9, 1.0, 1.0, 1.0f);
+    const vec4 upperCol = vec4(0.8, 0.9, 1.0, 1.0f);
 
     float light = dot(normalize(f_normal), dir);
     if (light < 0.0) light = 0.0;

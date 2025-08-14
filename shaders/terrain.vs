@@ -30,7 +30,7 @@ void main() {
     float x = world_pos.x;
     float z = world_pos.z;
 
-    float y = texture(height_data, uv).x * 25.0f;
+    float y = texture(height_data, uv).x * 30.0f;
     // float y = 0.0f;
 
     world_pos = vec4(x, y, z, 1.0f);
@@ -38,7 +38,7 @@ void main() {
 
 
     // Normal vector
-    const float delta = 0.05f;
+    const float delta = 0.005f;
     vec3 p = vec3(0, texture(height_data, uv).x, 0);
 
     vec3 dx = vec3(delta, texture(height_data, uv + vec2(delta, 0.0f)).x, 0);
