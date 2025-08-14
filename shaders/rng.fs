@@ -38,12 +38,15 @@ float smoothmap(float t) {
     return ((6 * t - 15) * t + 10) * t * t * t;
 }
 
-float perlin(float x_in, float y_in) {
+float perlin(float x_in, float y_in, float freq) {
     // Find the chunk that this fragment lives in
-    int x = int(x_in * float(chunk_diameter));
-    int y = int(y_in * float(chunk_diameter));
+    int x = int(x_in * float(chunk_diameter) * freq);
+    int y = int(y_in * float(chunk_diameter) * freq);
     x = x + chunk_centre.x;
     y = y + chunk_centre.y;
+
+    // return float((x-chunk_centre.x) * (y-chunk_centre.y)) / float(chunk_diameter * chunk_diameter);
+    // return float((x-chunk_centre.x) ) / float(chunk_diameter);
 
     // Thus, corners are at:
     vec2 c1 = vec2(x, y);
@@ -58,8 +61,9 @@ float perlin(float x_in, float y_in) {
     vec2 g4 = randv(c4);
 
     // Difference vectors:
-    float dx = fract(f_uv.x * float(chunk_diameter));
-    float dy = fract(f_uv.y * float(chunk_diameter));
+    float dx = fract(f_uv.x * float(chunk_diameter) * freq);
+    float dy = fract(f_uv.y * float(chunk_diameter) * freq);
+    // return dx * dy;
     vec2 d1 = vec2(dx, dy);
     vec2 d2 = vec2(dx, dy-1.0f);
     vec2 d3 = vec2(dx-1.0f, dy);
@@ -79,7 +83,19 @@ float perlin(float x_in, float y_in) {
 void main() {
     // float rng = rand(f_uv.x, f_uv.y);
 
-    float noise = perlin(f_uv.x, f_uv.y);
+    float noise = 0.5f;
+    float freq = 1.0f;
+    float ampl = 1.0f;
+
+    for (int iter = 0 ; iter < 5 ; iter += 1) {
+        noise += ampl * perlin(f_uv.x, f_uv.y, freq);
+        freq *= 2.0f;
+        ampl *= 0.5f;
+    }
+
+    // float noise = perlin(f_uv.x, f_uv.y) + 0.5f * perlin(f_uv.x * 2.0f, f_uv.y * 2.0f);
+    // float noise = perlin(f_uv.x, f_uv.y, 1.0f) + 0.5f * perlin(f_uv.x, f_uv.y, 2.0f);
+    // float noise = perlin(f_uv.x, f_uv.y);
 
     fragColor = vec4(noise, noise, noise, 1.0f);
     

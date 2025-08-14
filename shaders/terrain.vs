@@ -27,14 +27,24 @@ void main() {
     vec2 uv = v_uv / num_chunks;
     uv = uv + vec2(float(chunk_x) / num_chunks, float(chunk_z) / num_chunks);
 
-    float y = texture(height_data, uv).x * 10.0f;
+    float y = texture(height_data, uv).x * 20.0f;
     // float y = 0.0f;
     f_uv = uv;
     
     // float y = sin(x + sin(z + 0.1 * sin(x)));
 
-    vec3 dx = vec3(1, cos(x + sin(z + 0.1*sin(x))) * (1 + cos(z + 0.1*sin(x)) * 0.1 * cos(x)), 0);
-    vec3 dz = vec3(0, cos(x + sin(z + 0.1*sin(x))) * cos(z + 0.1*sin(x)), 1);
+    // vec3 dx = vec3(1, cos(x + sin(z + 0.1*sin(x))) * (1 + cos(z + 0.1*sin(x)) * 0.1 * cos(x)), 0);
+    // vec3 dz = vec3(0, cos(x + sin(z + 0.1*sin(x))) * cos(z + 0.1*sin(x)), 1);
+
+    // Approximate the normal at this vertex
+    const float delta = 0.05f;
+    vec3 p = vec3(0, texture(height_data, uv).x, 0);
+
+    vec3 dx = vec3(delta, texture(height_data, uv + vec2(delta, 0.0f)).x, 0);
+    dx = (dx - p) / delta;
+    
+    vec3 dz = vec3(0, texture(height_data, uv + vec2(0.0f, delta)).x, delta);
+    dz = (dz - p) / delta;
 
     f_normal = cross(dx, dz);
 
