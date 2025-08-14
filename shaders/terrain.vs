@@ -41,7 +41,7 @@ void main() {
     const float delta = 0.005f;
     vec3 p = vec3(0, texture(height_data, uv).x, 0);
 
-    vec3 dx = vec3(delta, texture(height_data, uv + vec2(delta, 0.0f)).x, 0);
+    vec3 dx = vec3(delta, texture(height_data, uv + vec2(delta, 0.0f)).x, 0.0f);
     dx = (dx - p) / delta;
     
     vec3 dz = vec3(0, texture(height_data, uv + vec2(0.0f, delta)).x, delta);

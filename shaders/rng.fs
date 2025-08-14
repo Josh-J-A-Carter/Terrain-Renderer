@@ -29,13 +29,13 @@ vec2 randv(vec2 v_in) {
     uint x = uint(v_in.x);
     uint y = uint(v_in.y);
     float theta = float(pcg_hash(pcg_hash(x) + y)) / float(MAX_INT);
-    theta *= 2 * 3.14159;
+    theta *= 2.0f * 3.14159f;
 
     return vec2(cos(theta), sin(theta));
 }
 
 float smoothmap(float t) {
-    return ((6 * t - 15) * t + 10) * t * t * t;
+    return ((6.0f * t - 15.0f) * t + 10.0f) * t * t * t;
 }
 
 float perlin(float x_in, float y_in, float freq) {

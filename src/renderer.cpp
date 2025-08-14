@@ -8,8 +8,7 @@
 void Renderer::render(Application* app) {
     app->setActiveShader(shader);
     app->getActiveShader()->setUniform("mat_modl", transform->getModelMatrix());
-
-    app->getActiveShader()->setUniform("terrain_color", color);
+    app->getActiveShader()->setUniform("base_color", color);
 
     mesh->draw(app);
 }

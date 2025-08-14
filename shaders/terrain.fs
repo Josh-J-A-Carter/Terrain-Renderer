@@ -9,21 +9,19 @@ in vec2 f_uv;
 out vec4 fragColor;
 
 
-uniform vec3 terrain_color;
 uniform sampler2D height_data;
-
 
 
 void main() {
     ////// Basic lighting model
-    const vec3 dir = vec3(0, -1, -0.5);
+    const vec3 dir = vec3(0.0f, -1.0f, -0.5f);
 
-    const vec4 lowerCol = vec4(0.4, 0.3, 0.2, 1.0);
-    const vec4 upperCol = vec4(0.8, 0.9, 1.0, 1.0f);
+    const vec4 lowerCol = vec4(0.4f, 0.3f, 0.2f, 1.0f);
+    const vec4 upperCol = vec4(0.8f, 0.9f, 1.0f, 1.0f);
 
     float light = dot(normalize(f_normal), dir);
-    if (light < 0.0) light = 0.0;
-    light += 0.1;
+    if (light < 0.0) light = 0.0f;
+    light += 0.1f;
     
     float height = texture(height_data, f_uv).x;
     fragColor = vec4(mix(lowerCol, upperCol, height * height).xyz * light, 1.0f);

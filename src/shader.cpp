@@ -28,7 +28,7 @@ void Shader::initialise(std::string vert, std::string frag) {
     if (!success) {
         char info[512];
         glGetShaderInfoLog(vert_shader, 512, NULL, info);
-        printf("Failed to compile vert shader; %s\n", info);
+        printf("Failed to compile vert shader '%s'; %s\n", vert.c_str(), info);
         exit(EXIT_FAILURE);
     }
 
@@ -44,7 +44,7 @@ void Shader::initialise(std::string vert, std::string frag) {
     if (!success) {
         char info[512];
         glGetShaderInfoLog(frag_shader, 512, NULL, info);
-        printf("Failed to compile frag shader; %s\n", info);
+        printf("Failed to compile frag shader '%s'; %s\n", frag.c_str(), info);
         exit(EXIT_FAILURE);
     }
     
@@ -59,7 +59,7 @@ void Shader::initialise(std::string vert, std::string frag) {
     if (!success) {
         char info[512];
         glGetProgramInfoLog(program, 512, NULL, info);
-        printf("Failed to link shaders; %s\n", info);
+        printf("Failed to link shaders '%s', '%s'; %s\n", vert.c_str(), frag.c_str(), info);
         exit(EXIT_FAILURE);
     }
 }

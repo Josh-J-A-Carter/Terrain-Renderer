@@ -7,8 +7,6 @@
 
 #include <glad/glad.h>
 
-#include <experimental/random>
-
 #include <stdlib.h>
 
 #include <vector>
@@ -50,7 +48,7 @@ void Terrain::generateMesh() {
     const unsigned int num_indices { 6 * MESH_SIZE * MESH_SIZE };
 
     // Create the vertex array
-    float vertices[num_vertices * 5];
+    float* vertices { new float[num_vertices * 5] };
 
     for (int vert = 0 ; vert < num_vertices ; vert += 1) {
         int x = vert % (MESH_SIZE + 1) - MESH_SIZE / 2;
@@ -71,7 +69,7 @@ void Terrain::generateMesh() {
     }
 
     // List vertices that form triangles
-    unsigned int indices[num_indices];
+    unsigned int* indices { new unsigned int[num_indices] };
     
     for (int quad = 0 ; quad < MESH_SIZE * MESH_SIZE ; quad += 1) {
         // first triangle's indices
@@ -131,23 +129,13 @@ void Terrain::generateMesh() {
     glTexParameterf(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
     glTexParameterf(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
 
-    glFramebufferTexture(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, height_data_texture, 0);
+    glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, height_data_texture, 0);
 
     glBindTexture(GL_TEXTURE_2D, 0);
     glBindFramebuffer(GL_FRAMEBUFFER, 0);
 }
 
 void Terrain::generateChunks() {
-    const std::vector<glm::vec3> colors {
-        { 1, 0, 0 }, { 0, 1, 0 }, { 0, 0, 1 },
-        { 1, 1, 0 }, { 0, 1, 1 }, { 1, 0, 1 },
-        { 1, 1, 1 }, { 0, 0, 0 }, { 0.5, 0.5, 0.5 },
-        { 0.5, 1, 0.5 }, { 1, 1, 0.5 }, { 0.5, 1, 1 },
-        { 1, 0.5, 1 }, { 1, 0.5, 0.5 }, { 0.5, 0.5, 1 },
-        { 0.5, 0, 0.5 }, { 0.5, 0.5, 0 }, { 1, 0.5, 0 },
-        { 0.5, 1, 0 }, { 1, 0, 0.5 }, { 0.5, 0, 1 }
-    };
-
 
     int num_chunks { (2 * radius - 1) * (2 * radius - 1) };
     central_chunk = num_chunks / 2;
@@ -160,9 +148,7 @@ void Terrain::generateChunks() {
         float y = 0 * VERTEX_SPACING;
         float z = (col - radius + 1) * MESH_SIZE * VERTEX_SPACING;
 
-        glm::vec3 color = colors[std::experimental::randint(0, (int) colors.size())];
-        Object* obj = new Object({ new Renderer(chunkMesh, ShaderID::TERRAIN, color) });
-
+        Object* obj = new Object({ new Renderer(chunkMesh, ShaderID::TERRAIN, {}) });
         
         obj->getTransform()->setPosition({ x, y, z });
         chunks.push_back(obj);

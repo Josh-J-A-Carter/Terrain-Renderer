@@ -11,6 +11,8 @@
 #include <chrono>
 #include <thread>
 
+#include <iostream>
+
 #include <glad/glad.h>
 
 #include "input.h"
@@ -88,7 +90,10 @@ void Application::start() {
     player->getTransform()->setPosition(glm::vec3(0.0f, 1.0f, 3.0f));
     objects.push_back(player);
 
-    Object* terrain { new Object({ new Terrain(10, player->getTransform()) })};
+    objects.push_back(new Object({}));
+
+    int radius = 10;
+    Object* terrain { new Object({ new Terrain(radius, player->getTransform()) })};
     objects.push_back(terrain);
 
     cam = player->findComponent<Camera>();
