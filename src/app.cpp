@@ -87,7 +87,7 @@ void Application::start() {
 
     // Scene
     Object* player { new Object({ new Camera(), new PlayerMovement() }) };
-    player->getTransform()->setPosition(glm::vec3(0.0f, 1.0f, 3.0f));
+    player->getTransform()->setPosition(glm::vec3(0.0f, 30.0f, 3.0f));
     objects.push_back(player);
 
     objects.push_back(new Object({}));

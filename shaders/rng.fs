@@ -17,17 +17,15 @@ uint pcg_hash(uint seed) {
     return (word >> 22u) ^ word;
 }
 
-float rand(float x_in, float y_in) {
-    const uint MAX_INT = 4294967295u;
-    uint x = uint(x_in * float(MAX_INT));
-    uint y = uint(y_in * float(MAX_INT));
-    return float(pcg_hash(pcg_hash(x) + y)) / float(MAX_INT);
-}
-
 vec2 randv(vec2 v_in) {
     const uint MAX_INT = 4294967295u;
-    uint x = uint(v_in.x);
-    uint y = uint(v_in.y);
+    // Terrain was repeating but only in -x, -z directions
+    // => uint(x) is mapped to same value for all x < 0.
+    // But if you try uint(x + float(MAX_INT / 2u)), float doesn't have enough precision
+    // so it becomes identical to surrounding values.
+    // Thus, need to cast x to int, *then* move away from 0, and turn back into uint.
+    uint x = uint(int(v_in.x) + int(MAX_INT / 2u));
+    uint y = uint(int(v_in.y) + int(MAX_INT / 2u));
     float theta = float(pcg_hash(pcg_hash(x) + y)) / float(MAX_INT);
     theta *= 2.0f * 3.14159f;
 
