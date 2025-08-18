@@ -13,10 +13,15 @@ uniform mat4 mat_view;
 uniform mat4 mat_proj;
 
 uniform sampler2D height_data;
+uniform sampler2D amplitude_data;
 
 uniform int chunk_radius;
 uniform int chunk_x;
 uniform int chunk_z;
+
+float height(vec2 uv) {
+    return texture(height_data, uv).x * 30.0f * (1 - texture(amplitude_data, uv).x);
+}
 
 void main() {
     // Map UV for this chunk segment, into the entire grid of chunks
@@ -30,7 +35,7 @@ void main() {
     float x = world_pos.x;
     float z = world_pos.z;
 
-    float y = texture(height_data, uv).x * 30.0f;
+    float y = height(uv);
     // float y = 0.0f;
 
     world_pos = vec4(x, y, z, 1.0f);
@@ -39,12 +44,12 @@ void main() {
 
     // Normal vector
     const float delta = 0.005f;
-    vec3 p = vec3(0, texture(height_data, uv).x, 0);
+    vec3 p = vec3(0, y, 0);
 
-    vec3 dx = vec3(delta, texture(height_data, uv + vec2(delta, 0.0f)).x, 0.0f);
+    vec3 dx = vec3(delta, height(uv + vec2(delta, 0.0f)), 0.0f);
     dx = (dx - p) / delta;
     
-    vec3 dz = vec3(0, texture(height_data, uv + vec2(0.0f, delta)).x, delta);
+    vec3 dz = vec3(0, height(uv + vec2(0.0f, delta)), delta);
     dz = (dz - p) / delta;
 
     f_normal = cross(dx, dz);

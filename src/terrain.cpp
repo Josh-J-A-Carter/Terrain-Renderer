@@ -1,3 +1,5 @@
+#include <cstdlib>
+
 #include "app.h"
 #include "terrain.h"
 #include "object.h"
@@ -13,7 +15,7 @@
 #include <iostream>
 
 void Terrain::start(Application* app) {
-    refreshHeightData(app);
+    refreshFBOs(app);
 
     for (Object* chunk : chunks) chunk->start(app);
 }
@@ -21,9 +23,18 @@ void Terrain::start(Application* app) {
 void Terrain::render(Application* app) {
     app->setActiveShader(ShaderID::TERRAIN);
     
-    height_data_fbo.bind(GL_TEXTURE0);
-
+    height_fbo.bind(GL_TEXTURE0);
     app->getActiveShader()->setUniform("height_data", 0);
+    
+    amplitude_fbo.bind(GL_TEXTURE1);
+    app->getActiveShader()->setUniform("amplitude_data", 1);
+
+    moisture_fbo.bind(GL_TEXTURE2);
+    app->getActiveShader()->setUniform("moisture_data", 2);
+
+    temperature_fbo.bind(GL_TEXTURE3);
+    app->getActiveShader()->setUniform("temperature_data", 3);
+
     app->getActiveShader()->setUniform("chunk_radius", radius);
 
     for (int chunk = 0 ; chunk < chunks.size() ; chunk += 1) {
@@ -100,7 +111,13 @@ void Terrain::generateMesh() {
     // # of UNREPEATED vertices in combined mesh of all chunks
     // Use this to set up the height data FBO
     int distinct_vert_width = (2 * radius - 1) * MESH_SIZE + 1;
-    height_data_fbo.initialise(distinct_vert_width, distinct_vert_width);
+
+    std::srand(seed);
+
+    height_fbo.initialise(distinct_vert_width, distinct_vert_width, std::rand());
+    amplitude_fbo.initialise(distinct_vert_width, distinct_vert_width, std::rand());
+    moisture_fbo.initialise(distinct_vert_width, distinct_vert_width, std::rand());
+    temperature_fbo.initialise(distinct_vert_width, distinct_vert_width, std::rand());
 }
 
 void Terrain::generateChunks() {
@@ -144,13 +161,17 @@ void Terrain::updateChunks(Application* app) {
         chunks[chunk]->getTransform()->setPosition({ x, y, z });
     }
 
-    refreshHeightData(app);
+    refreshFBOs(app);
 }
 
-void Terrain::refreshHeightData(Application* app) {
+void Terrain::refreshFBOs(Application* app) {
     glm::ivec3 centre { worldToChunkPos(chunks[central_chunk]->getTransform()->getPosition()) };
     int diameter = 2 * radius - 1;
-    height_data_fbo.update(app, diameter, { centre.x, centre.z });
+
+    height_fbo.update(app, diameter, { centre.x, centre.z });
+    amplitude_fbo.update(app, diameter, { centre.x, centre.z });
+    moisture_fbo.update(app, diameter, { centre.x, centre.z });
+    temperature_fbo.update(app, diameter, { centre.x, centre.z });
 }
 
 glm::ivec3 Terrain::worldToChunkPos(glm::vec3 worldPos) {

@@ -23,7 +23,12 @@ class Terrain : public Component {
         ref<Transform> playerTransform {};
         std::vector<Object*> chunks {};
 
-        FBO height_data_fbo {};
+        unsigned int seed { 12345 };
+
+        FBO height_fbo {};
+        FBO amplitude_fbo {};
+        FBO moisture_fbo {};
+        FBO temperature_fbo {};
 
         Mesh* chunkMesh {};
         int radius {};
@@ -32,7 +37,7 @@ class Terrain : public Component {
         int central_chunk {};
 
         void updateChunks(Application*);
-        void refreshHeightData(Application*);
+        void refreshFBOs(Application*);
         glm::ivec3 worldToChunkPos(glm::vec3);
 
         void generateChunks();

@@ -18,6 +18,7 @@ void FBO::update(Application* app, int diameter, glm::ivec2 centre) {
     app->setActiveShader(ShaderID::RNG);
     app->getActiveShader()->setUniform("chunk_diameter", diameter);
     app->getActiveShader()->setUniform("chunk_centre", centre);
+    app->getActiveShader()->setUniform("map_seed", seed);
     quad->render(app);
     glViewport(0, 0, app->width(), app->height());
     glBindFramebuffer(GL_FRAMEBUFFER, 0);

@@ -19,13 +19,16 @@ class FBO {
     unsigned int buffer {};
     unsigned int texture {};
 
+    unsigned int seed {};
+
     int width {};
     int height {};
 
     public:
-        void initialise(int width, int height) {
+        void initialise(int width, int height, unsigned int seed) {
             this->width = width;
             this->height = height;
+            this->seed = seed;
             initialiseStatic();
             initialiseInstance();
         }
