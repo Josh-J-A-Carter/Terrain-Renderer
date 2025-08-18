@@ -7,6 +7,7 @@
 
 #include "ref.h"
 #include "mesh.h"
+#include "fbo.h"
 
 class Application;
 class Transform;
@@ -22,11 +23,7 @@ class Terrain : public Component {
         ref<Transform> playerTransform {};
         std::vector<Object*> chunks {};
 
-        unsigned int height_data_buffer {};
-        unsigned int height_data_texture {};
-        int distinct_vert_width {};
-        Mesh* quadMesh {};
-        Object* quad {};
+        FBO height_data_fbo {};
 
         Mesh* chunkMesh {};
         int radius {};
@@ -51,9 +48,6 @@ class Terrain : public Component {
         }
 
         ~Terrain() {
-            delete quad;
-            delete quadMesh;
-
             for (Object* chunk : chunks) delete chunk;
             delete chunkMesh;
         }
