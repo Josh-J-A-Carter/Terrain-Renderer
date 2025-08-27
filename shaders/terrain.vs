@@ -20,7 +20,7 @@ uniform int chunk_x;
 uniform int chunk_z;
 
 float height(vec2 uv) {
-    return texture(height_data, uv).x * 30.0f * (1 - texture(amplitude_data, uv).x);
+    return texture(height_data, uv).x * (1.0f - texture(amplitude_data, uv).x);
 }
 
 void main() {
@@ -38,12 +38,13 @@ void main() {
     float y = height(uv);
     // float y = 0.0f;
 
-    world_pos = vec4(x, y, z, 1.0f);
+    const float max_height = 30.0f;
+    world_pos = vec4(x, y * max_height, z, 1.0f);
     gl_Position = mat_proj * mat_view * world_pos;    
 
 
     // Normal vector
-    const float delta = 0.005f;
+    const float delta = 0.0005f;
     vec3 p = vec3(0, y, 0);
 
     vec3 dx = vec3(delta, height(uv + vec2(delta, 0.0f)), 0.0f);

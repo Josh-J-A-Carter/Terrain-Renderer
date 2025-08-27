@@ -11,6 +11,9 @@ uniform int chunk_diameter;
 uniform ivec2 chunk_centre;
 
 uniform uint map_seed;
+uniform float base_freq;
+uniform float base_ampl;
+uniform float base_noise;
 
 
 uint pcg_hash(uint seed) {
@@ -40,10 +43,21 @@ float smoothmap(float t) {
 
 float perlin(float x_in, float y_in, float freq) {
     // Find the chunk that this fragment lives in
-    int x = int(x_in * float(chunk_diameter) * freq);
-    int y = int(y_in * float(chunk_diameter) * freq);
-    x = x + int(float(chunk_centre.x) * freq);
-    y = y + int(float(chunk_centre.y) * freq);
+    // float x_raw = x_in * float(chunk_diameter) * freq + float(chunk_centre.x) * freq;
+    // float y_raw = y_in * float(chunk_diameter) * freq + float(chunk_centre.y) * freq;
+    // int x = int(x_raw);
+    // int y = int(y_raw);
+    // if (x_raw <= 0.0f) x = x - 1;
+    // if (y_raw <= 0.0f) y = y - 1;
+
+    const int offset = 100000;
+    float x_raw = x_in * float(chunk_diameter) * freq + float(chunk_centre.x + offset) * freq;
+    float y_raw = y_in * float(chunk_diameter) * freq + float(chunk_centre.y + offset) * freq;
+    int x = int(x_raw);
+    int y = int(y_raw);
+    if (x_raw <= 0.0f) x = x - 1;
+    if (y_raw <= 0.0f) y = y - 1;
+
 
     // Thus, corners are at:
     vec2 c1 = vec2(x, y);
@@ -58,8 +72,8 @@ float perlin(float x_in, float y_in, float freq) {
     vec2 g4 = randv(c4);
 
     // Difference vectors:
-    float dx = fract(f_uv.x * float(chunk_diameter) * freq);
-    float dy = fract(f_uv.y * float(chunk_diameter) * freq);
+    float dx = fract(x_raw);
+    float dy = fract(y_raw);
     vec2 d1 = vec2(dx, dy);
     vec2 d2 = vec2(dx, dy-1.0f);
     vec2 d3 = vec2(dx-1.0f, dy);
@@ -77,9 +91,9 @@ float perlin(float x_in, float y_in, float freq) {
 }
 
 void main() {
-    float noise = 0.2f;
-    float freq = 1.0f;
-    float ampl = 1.0f;
+    float noise = base_noise;
+    float freq = base_freq;
+    float ampl = base_ampl;
 
     for (int iter = 0 ; iter < 7 ; iter += 1) {
         noise += ampl * perlin(f_uv.x, f_uv.y, freq);

@@ -114,10 +114,10 @@ void Terrain::generateMesh() {
 
     std::srand(seed);
 
-    height_fbo.initialise(distinct_vert_width, distinct_vert_width, std::rand());
-    amplitude_fbo.initialise(distinct_vert_width, distinct_vert_width, std::rand());
-    moisture_fbo.initialise(distinct_vert_width, distinct_vert_width, std::rand());
-    temperature_fbo.initialise(distinct_vert_width, distinct_vert_width, std::rand());
+    height_fbo.initialise(distinct_vert_width, distinct_vert_width, std::rand(), 0.5f, 1.0f, 0.2f);
+    amplitude_fbo.initialise(distinct_vert_width, distinct_vert_width, std::rand(), 0.5f, 1.0f, 0.2f);
+    moisture_fbo.initialise(distinct_vert_width, distinct_vert_width, std::rand(), 0.1f, 1.0f, 0.0f);
+    temperature_fbo.initialise(distinct_vert_width, distinct_vert_width, std::rand(), 0.1f, 1.0f, 0.0f);
 }
 
 void Terrain::generateChunks() {

@@ -8,6 +8,8 @@
 #include "fbo.h"
 #include "app.h"
 
+#include <iostream>
+
 Mesh* FBO::quadMesh;
 Object* FBO::quad;
 bool FBO::initialised;
@@ -18,7 +20,11 @@ void FBO::update(Application* app, int diameter, glm::ivec2 centre) {
     app->setActiveShader(ShaderID::RNG);
     app->getActiveShader()->setUniform("chunk_diameter", diameter);
     app->getActiveShader()->setUniform("chunk_centre", centre);
+
     app->getActiveShader()->setUniform("map_seed", seed);
+    app->getActiveShader()->setUniform("base_freq", base_freq);
+    app->getActiveShader()->setUniform("base_ampl", base_ampl);
+    app->getActiveShader()->setUniform("base_noise", base_noise);
     quad->render(app);
     glViewport(0, 0, app->width(), app->height());
     glBindFramebuffer(GL_FRAMEBUFFER, 0);
