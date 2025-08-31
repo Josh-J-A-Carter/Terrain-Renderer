@@ -12,7 +12,6 @@ out vec4 fragColor;
 uniform sampler2D height_data;
 uniform sampler2D amplitude_data;
 uniform sampler2D moisture_data;
-uniform sampler2D temperature_data;
 
 float height(vec2 uv) {
     return texture(height_data, uv).x * (1.0f - texture(amplitude_data, uv).x);
@@ -47,13 +46,12 @@ void main() {
 
     float altitude = height(f_uv);
     float moisture = texture(moisture_data, f_uv).x;
-    float temperature = texture(temperature_data, f_uv).x;
 
     vec4 col = mix(dryCol, wetCol, smoothmap(moisture));
-    // col = col * mix(coldCol, warmCol, temperature);
     col = mix(col, upperCol, altitude * altitude * altitude);
 
     fragColor = vec4(col.xyz * light, 1.0f);
+
 
     ////// Debugging
 

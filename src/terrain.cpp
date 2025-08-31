@@ -1,4 +1,5 @@
 #include <cstdlib>
+#include <tuple>
 
 #include "app.h"
 #include "terrain.h"
@@ -6,6 +7,7 @@
 #include "transform.h"
 #include "mesh.h"
 #include "renderer.h"
+#include "noise_generator.h"
 
 #include <glad/glad.h>
 
@@ -15,25 +17,19 @@
 #include <iostream>
 
 void Terrain::start(Application* app) {
-    refreshFBOs(app);
+    refreshMaps(app);
 
     for (Object* chunk : chunks) chunk->start(app);
 }
 
 void Terrain::render(Application* app) {
     app->setActiveShader(ShaderID::TERRAIN);
-    
-    height_fbo.bind(GL_TEXTURE0);
-    app->getActiveShader()->setUniform("height_data", 0);
-    
-    amplitude_fbo.bind(GL_TEXTURE1);
-    app->getActiveShader()->setUniform("amplitude_data", 1);
 
-    moisture_fbo.bind(GL_TEXTURE2);
-    app->getActiveShader()->setUniform("moisture_data", 2);
-
-    temperature_fbo.bind(GL_TEXTURE3);
-    app->getActiveShader()->setUniform("temperature_data", 3);
+    for (int index = 0 ; index < noise_maps.size() ; index += 1) {
+        auto [name, texcoord, gen] = noise_maps[index];
+        app->getActiveShader()->setUniform(name, index);
+        gen->findComponent<NoiseGenerator>()->bindMap(texcoord);
+    }
 
     app->getActiveShader()->setUniform("chunk_radius", radius);
 
@@ -108,16 +104,29 @@ void Terrain::generateMesh() {
         { 3, 2 }
     );
 
+
+    ///// Noise maps
+
     // # of UNREPEATED vertices in combined mesh of all chunks
     // Use this to set up the height data FBO
-    int distinct_vert_width = (2 * radius - 1) * MESH_SIZE + 1;
+    int vert_width = (2 * radius - 1) * MESH_SIZE + 1;
 
     std::srand(seed);
 
-    height_fbo.initialise(distinct_vert_width, distinct_vert_width, std::rand(), 0.5f, 0.7f, 0.5f);
-    amplitude_fbo.initialise(distinct_vert_width, distinct_vert_width, std::rand(), 0.5f, 1.0f, 0.5f);
-    moisture_fbo.initialise(distinct_vert_width, distinct_vert_width, std::rand(), 0.1f, 1.0f, 0.0f);
-    temperature_fbo.initialise(distinct_vert_width, distinct_vert_width, std::rand(), 0.1f, 1.0f, 0.0f);
+    noise_maps.push_back({
+        "height_data", GL_TEXTURE0,
+        new Object({ new NoiseGenerator(vert_width, vert_width, std::rand(), 0.5f, 0.7f, 0.4f) })
+    });
+
+    noise_maps.push_back({
+        "amplitude_data", GL_TEXTURE1,
+        new Object({ new NoiseGenerator(vert_width, vert_width, std::rand(), 0.5f, 1.0f, 0.5f) })
+    });
+
+    noise_maps.push_back({
+        "moisture_data", GL_TEXTURE2,
+        new Object({ new NoiseGenerator(vert_width, vert_width, std::rand(), 0.05f, 1.0f, 0.4f) })
+    });
 }
 
 void Terrain::generateChunks() {
@@ -161,17 +170,20 @@ void Terrain::updateChunks(Application* app) {
         chunks[chunk]->getTransform()->setPosition({ x, y, z });
     }
 
-    refreshFBOs(app);
+    refreshMaps(app);
 }
 
-void Terrain::refreshFBOs(Application* app) {
+void Terrain::refreshMaps(Application* app) {
     glm::ivec3 centre { worldToChunkPos(chunks[central_chunk]->getTransform()->getPosition()) };
     int diameter = 2 * radius - 1;
 
-    height_fbo.update(app, diameter, { centre.x, centre.z });
-    amplitude_fbo.update(app, diameter, { centre.x, centre.z });
-    moisture_fbo.update(app, diameter, { centre.x, centre.z });
-    temperature_fbo.update(app, diameter, { centre.x, centre.z });
+    for (int index = 0 ; index < noise_maps.size() ; index += 1) {
+        auto [_name, _texcoord, gen] = noise_maps[index];
+        ref<NoiseGenerator> generator = gen->findComponent<NoiseGenerator>();
+        generator->storeUniform("chunk_diameter", diameter);
+        generator->storeUniform("chunk_centre", glm::ivec2(centre.x, centre.z));
+        generator->render(app);
+    }
 }
 
 glm::ivec3 Terrain::worldToChunkPos(glm::vec3 worldPos) {

@@ -2,6 +2,8 @@
 #define TERRAIN_H
 
 #include <vector>
+#include <tuple>
+#include <string>
 
 #include <glm/glm.hpp>
 
@@ -25,10 +27,7 @@ class Terrain : public Component {
 
         unsigned int seed { 12345 };
 
-        FBO height_fbo {};
-        FBO amplitude_fbo {};
-        FBO moisture_fbo {};
-        FBO temperature_fbo {};
+        std::vector<std::tuple<std::string, GLenum, Object*>> noise_maps {};
 
         Mesh* chunkMesh {};
         int radius {};
@@ -37,7 +36,7 @@ class Terrain : public Component {
         int central_chunk {};
 
         void updateChunks(Application*);
-        void refreshFBOs(Application*);
+        void refreshMaps(Application*);
         glm::ivec3 worldToChunkPos(glm::vec3);
 
         void generateChunks();
