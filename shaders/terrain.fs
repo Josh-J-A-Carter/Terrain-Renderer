@@ -23,14 +23,15 @@ float smoothmap(float t) {
 }
 
 void main() {
+    
     ////// Basic lighting model
     const vec3 dir = vec3(0.0f, -1.0f, -0.5f);
 
     const vec4 lowerCol = vec4(0.4f, 0.4f, 0.4f, 1.0f);
-    const vec4 upperCol = vec4(1.6f, 1.6f, 1.6f, 1.0f);
+    const vec4 upperCol = vec4(1.2f, 1.2f, 1.2f, 1.0f);
 
     const vec4 dryCol = vec4(1.0f, 0.6f, 0.3f, 1.0f);
-    const vec4 wetCol = vec4(0.3f, 1.1f, 1.0f, 1.0f);
+    const vec4 wetCol = vec4(0.3f, 0.8f, 0.4f, 1.0f);
 
     const vec4 coldCol = vec4(0.6f, 0.9f, 1.0f, 1.0f);
     const vec4 warmCol = vec4(1.0f, 0.8f, 0.7f, 1.0f);

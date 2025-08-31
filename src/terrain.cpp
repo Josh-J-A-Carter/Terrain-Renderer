@@ -114,8 +114,8 @@ void Terrain::generateMesh() {
 
     std::srand(seed);
 
-    height_fbo.initialise(distinct_vert_width, distinct_vert_width, std::rand(), 0.5f, 1.0f, 0.2f);
-    amplitude_fbo.initialise(distinct_vert_width, distinct_vert_width, std::rand(), 0.5f, 1.0f, 0.2f);
+    height_fbo.initialise(distinct_vert_width, distinct_vert_width, std::rand(), 0.5f, 0.7f, 0.5f);
+    amplitude_fbo.initialise(distinct_vert_width, distinct_vert_width, std::rand(), 0.5f, 1.0f, 0.5f);
     moisture_fbo.initialise(distinct_vert_width, distinct_vert_width, std::rand(), 0.1f, 1.0f, 0.0f);
     temperature_fbo.initialise(distinct_vert_width, distinct_vert_width, std::rand(), 0.1f, 1.0f, 0.0f);
 }

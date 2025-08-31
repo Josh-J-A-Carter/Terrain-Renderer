@@ -44,14 +44,13 @@ void main() {
 
 
     // Normal vector
-    const float delta = 0.0005f;
-    vec3 p = vec3(0, y, 0);
 
-    vec3 dx = vec3(delta, height(uv + vec2(delta, 0.0f)), 0.0f);
-    dx = (dx - p) / delta;
-    
-    vec3 dz = vec3(0, height(uv + vec2(0.0f, delta)), delta);
-    dz = (dz - p) / delta;
+////    // WARNING: Magic number! I am lazy; 2433 is the number of pixels in the noise texture.
+////    // This depends on the radius of chunk loading, so it really should be a uniform
+    const float delta = 1.0f / 2433.0f;
+ 
+    vec3 dx = vec3(2 * delta, height(uv + vec2(delta, 0.0f)) - height(uv - vec2(delta, 0.0f)), 0.0f);   
+    vec3 dz = vec3(0.0f, height(uv + vec2(0.0f, delta)) - height(uv - vec2(0.0f, delta)), 2 * delta);
 
     f_normal = cross(dx, dz);
 }
