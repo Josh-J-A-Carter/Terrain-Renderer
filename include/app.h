@@ -29,6 +29,7 @@ class Application {
         Input input {};
 
         std::vector<Object*> objects {};
+        Object* postprocessor {};
 
         ref<Camera> cam {};
         ref<Transform> transform {};

@@ -33,7 +33,7 @@ class NoiseGenerator : public Renderer {
             this->width = width;
             this->height = height;
 
-            fbo.initialise(width, height, 0);
+            fbo.initialise(width, height, true, false, true);
         }
 
         NoiseGenerator(int width, int height, unsigned int seed, float base_freq, float base_ampl, float base_noise)
@@ -52,7 +52,7 @@ class NoiseGenerator : public Renderer {
 
         void render(Application*) override;
 
-        void bindMap(GLenum);
+        void bindForReading(GLenum);
 };
 
 #endif

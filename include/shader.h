@@ -9,7 +9,8 @@
 enum ShaderID {
     DEFAULT,
     TERRAIN,
-    RNG
+    RNG,
+    POSTPROCESSING
 };
 
 class Shader {

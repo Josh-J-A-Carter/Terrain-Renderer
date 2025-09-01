@@ -22,10 +22,18 @@ class FBO {
     int width {};
     int height {};
 
+    bool color {};
+    bool depth {};
+    bool two_dimensional {};
+
     public:
-        void initialise(int width, int height, unsigned int seed) {
+        void initialise(int width, int height, bool color, bool depth, bool two_dimensional) {
             this->width = width;
             this->height = height;
+
+            this->color = color;
+            this->depth = depth;
+            this->two_dimensional = two_dimensional;
 
             initialise();
         }

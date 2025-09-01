@@ -47,6 +47,11 @@ void main() {
 
 ////    // WARNING: Magic number! I am lazy; 2433 is the number of pixels in the noise texture.
 ////    // This depends on the radius of chunk loading, so it really should be a uniform
+
+
+// never mind, use: ivec2 t = textureSize(height_data, 0);
+// 
+
     const float delta = 1.0f / 2433.0f;
  
     vec3 dx = vec3(2.0f * delta, height(uv + vec2(delta, 0.0f)) - height(uv - vec2(delta, 0.0f)), 0.0f);  

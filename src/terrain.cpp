@@ -28,7 +28,7 @@ void Terrain::render(Application* app) {
     for (int index = 0 ; index < noise_maps.size() ; index += 1) {
         auto [name, texcoord, gen] = noise_maps[index];
         app->getActiveShader()->setUniform(name, index);
-        gen->findComponent<NoiseGenerator>()->bindMap(texcoord);
+        gen->findComponent<NoiseGenerator>()->bindForReading(texcoord);
     }
 
     app->getActiveShader()->setUniform("chunk_radius", radius);

@@ -22,6 +22,7 @@
 #include "renderer.h"
 #include "terrain.h"
 #include "player_movement.h"
+#include "post_processor.h"
 
 
 void Application::start() {
@@ -85,6 +86,11 @@ void Application::start() {
     rngShader->initialise("shaders/rng.vs", "shaders/rng.fs");
     shaders.push_back(rngShader);
 
+    Shader* postprocessingShader = new Shader(ShaderID::POSTPROCESSING);
+    postprocessingShader->initialise("shaders/post.vs", "shaders/post.fs");
+    shaders.push_back(postprocessingShader);
+
+
     // Scene
     Object* player { new Object({ new Camera(), new PlayerMovement() }) };
     player->getTransform()->setPosition(glm::vec3(0.0f, 30.0f, 3.0f));
@@ -98,6 +104,7 @@ void Application::start() {
 
     cam = player->findComponent<Camera>();
     transform = player->getTransform();
+    postprocessor = new Object({ new PostProcessor(width(), height()) });
 
     // Set up
     for (Object* obj : objects) obj->start(this);
@@ -132,6 +139,9 @@ void Application::render() {
     window_width = width;
     window_height = height;
     glViewport(0, 0, window_width, window_height);
+
+    // Render everything to postprocessor's framebuffer first
+    postprocessor->findComponent<PostProcessor>()->bindForWriting();
     
     glClearColor(0.3f, 0.4f, 1.0f, 1.0f);
     glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
@@ -144,6 +154,9 @@ void Application::render() {
     activeShader->setUniform("mat_proj", cam->getProjectionMatrix());
 
     for (Object* obj : objects) obj->render(this);
+
+    // Post-processing
+    postprocessor->findComponent<PostProcessor>()->render(this);
 
     SDL_GL_SwapWindow(window);
 

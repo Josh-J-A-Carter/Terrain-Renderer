@@ -49,6 +49,6 @@ Mesh* NoiseGenerator::generateMesh() {
     return quadMesh;
 }
 
-void NoiseGenerator::bindMap(GLenum texcoord) {
+void NoiseGenerator::bindForReading(GLenum texcoord) {
     fbo.bindForReadingColor(texcoord);
 }
