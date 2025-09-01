@@ -123,9 +123,6 @@ void Application::run() {
 
     time_delta = now.count() - time_now;
     time_now = now.count();
-
-    SDL_WarpMouseInWindow(window, window_width / 2, window_height / 2);
-    SDL_SetRelativeMouseMode(SDL_TRUE);
     
     for (Object* obj : objects) obj->run(this);
 }

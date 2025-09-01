@@ -20,6 +20,8 @@ const int LOGICAL_HEIGHT = 1080;
 class Application {
     private:
         bool quitting {};
+        bool unfocused {};
+
         SDL_Window* window {};
         int window_width {};
         int window_height {};
@@ -55,6 +57,7 @@ class Application {
         Input* getInput() { return &input; }
 
         bool isQuitting() { return quitting; }
+        bool isUnfocused() { return unfocused; }
         
         SDL_Window* getWindow() { return window; }
 
