@@ -20,7 +20,7 @@ void main() {
     // To do: give near and far plane as uniforms
     // 
 
-    float depth = 1 - linearise_depth(texture(depth_data, f_uv).x, -0.3f, -500.0f);
+    float depth = 1.0f - linearise_depth(texture(depth_data, f_uv).x, -0.3f, -500.0f);
 
     // Linear fog
     // float max = 200.0f;
