@@ -49,3 +49,15 @@ void loop(void* _) {
 }
 
 #endif
+
+extern "C" {
+
+    void focusout() {
+        app.setUnfocused(true);
+    }
+
+    void focusin() {
+        app.setUnfocused(false);
+    }
+
+}

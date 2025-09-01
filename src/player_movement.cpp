@@ -15,7 +15,7 @@ void PlayerMovement::run(Application* app) {
     static bool escaped = false;
 
     // Have focus
-    if (!escaped && !app->isUnfocused()) {
+    if (!escaped && !app->getUnfocused()) {
         SDL_WarpMouseInWindow(app->getWindow(), app->width() / 2, app->height() / 2);
         SDL_SetRelativeMouseMode(SDL_TRUE);
 
@@ -46,11 +46,14 @@ void PlayerMovement::run(Application* app) {
     // Don't have focus
     else {
         SDL_SetRelativeMouseMode(SDL_FALSE);
-
+    // Clicking back onto the window should return focus
+    // Don't need this for Emscripten as the JS code takes care of this
+    #ifndef __EMSCRIPTEN__
         Uint8 mouse_click;
         if (input->mouseClick(&mouse_click) && mouse_click == SDL_BUTTON_LEFT) {
             escaped = false;
         }
+    #endif
     }
 
 #ifndef __EMSCRIPTEN__

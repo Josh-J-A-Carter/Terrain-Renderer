@@ -60,5 +60,6 @@
         "typeinfo": "cpp",
         "variant": "cpp",
         "fstream": "cpp"
-    }
+    },
+    "liveServer.settings.port": 5501
 }

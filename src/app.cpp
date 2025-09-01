@@ -30,7 +30,7 @@ void Application::start() {
     SDL_Surface* screenSurface = NULL;
 
     if (SDL_Init(SDL_INIT_VIDEO) < 0) {
-        printf("SDL could not initialize! SDL_Error: %s\n", SDL_GetError());
+        printf("SDL could not be initialised! SDL_Error: %s\n", SDL_GetError());
         exit(EXIT_FAILURE);
     }
 
@@ -44,7 +44,7 @@ void Application::start() {
     window_height = DM.h;
 
     window = SDL_CreateWindow(
-        "Basic Renderer",
+        "Terrain Generation",
         SDL_WINDOWPOS_UNDEFINED, SDL_WINDOWPOS_UNDEFINED,
         window_width, window_height,
         SDL_WINDOW_RESIZABLE | SDL_WINDOW_MAXIMIZED | SDL_WINDOW_SHOWN | SDL_WINDOW_OPENGL
@@ -140,7 +140,7 @@ void Application::render() {
     // Render everything to postprocessor's framebuffer first
     postprocessor->findComponent<PostProcessor>()->bindForWriting();
     
-    glClearColor(0.3f, 0.4f, 1.0f, 1.0f);
+    glClearColor(0.7f, 0.7f, 1.0f, 1.0f);
     glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 
     glEnable(GL_DEPTH_TEST);

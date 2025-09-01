@@ -57,7 +57,9 @@ class Application {
         Input* getInput() { return &input; }
 
         bool isQuitting() { return quitting; }
-        bool isUnfocused() { return unfocused; }
+
+        bool getUnfocused() { return unfocused; }
+        void setUnfocused(bool f) { unfocused = f; }
         
         SDL_Window* getWindow() { return window; }
 
