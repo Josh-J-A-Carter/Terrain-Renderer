@@ -49,8 +49,8 @@ void main() {
 ////    // This depends on the radius of chunk loading, so it really should be a uniform
     const float delta = 1.0f / 2433.0f;
  
-    vec3 dx = vec3(2 * delta, height(uv + vec2(delta, 0.0f)) - height(uv - vec2(delta, 0.0f)), 0.0f);   
-    vec3 dz = vec3(0.0f, height(uv + vec2(0.0f, delta)) - height(uv - vec2(0.0f, delta)), 2 * delta);
+    vec3 dx = vec3(2.0f * delta, height(uv + vec2(delta, 0.0f)) - height(uv - vec2(delta, 0.0f)), 0.0f);  
+    vec3 dz = vec3(0.0f, height(uv + vec2(0.0f, delta)) - height(uv - vec2(0.0f, delta)), 2.0f * delta);
 
     f_normal = cross(dx, dz);
 }

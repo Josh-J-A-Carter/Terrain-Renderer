@@ -24,7 +24,7 @@ float smoothmap(float t) {
 void main() {
     
     ////// Basic lighting model
-    const vec3 dir = vec3(0.0f, -1.0f, -0.5f);
+    const vec3 dir = vec3(0.0f, -1.0f, -1.0f);
 
     const vec4 lowerCol = vec4(0.4f, 0.4f, 0.4f, 1.0f);
     const vec4 upperCol = vec4(1.2f, 1.2f, 1.2f, 1.0f);
@@ -36,13 +36,13 @@ void main() {
     const vec4 warmCol = vec4(1.0f, 0.8f, 0.7f, 1.0f);
 
 
-    float light = dot(normalize(f_normal), dir);
+    float light = dot(normalize(f_normal), normalize(dir));
     if (light < 0.0) light = 0.0f;
     light += 0.1f;
 
     ///// Cool idea but link to player's exact position, not uv distance lol
     // float uv_dist = length(f_uv - vec2(0.5f, 0.5f));
-    // light += 1.0f * 2 * uv_dist * uv_dist;
+    // light += 1.0f * 2.0f * uv_dist * uv_dist;
 
     float altitude = height(f_uv);
     float moisture = texture(moisture_data, f_uv).x;
