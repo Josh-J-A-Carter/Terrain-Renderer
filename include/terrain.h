@@ -17,7 +17,7 @@ class Object;
 
 const int NO_RELOAD_RADIUS = 1;
 const int MESH_SIZE = 128;
-const float VERTEX_SPACING = 0.25;
+const float VERTEX_SPACING = 0.125;
 
 class Terrain : public Component {
 

@@ -115,7 +115,7 @@ void Terrain::generateMesh() {
 
     noise_maps.push_back({
         "height_data", GL_TEXTURE0,
-        new Object({ new NoiseGenerator(vert_width, vert_width, std::rand(), 0.5f, 0.7f, 0.4f) })
+        new Object({ new NoiseGenerator(vert_width, vert_width, std::rand(), 0.5f, 0.5f, 0.4f) })
     });
 
     noise_maps.push_back({

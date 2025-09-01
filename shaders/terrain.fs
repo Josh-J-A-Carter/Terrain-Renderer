@@ -26,14 +26,9 @@ void main() {
     ////// Basic lighting model
     const vec3 dir = vec3(0.0f, -1.0f, -1.0f);
 
-    const vec4 lowerCol = vec4(0.4f, 0.4f, 0.4f, 1.0f);
     const vec4 upperCol = vec4(1.2f, 1.2f, 1.2f, 1.0f);
-
     const vec4 dryCol = vec4(1.0f, 0.6f, 0.3f, 1.0f);
-    const vec4 wetCol = vec4(0.3f, 0.8f, 0.4f, 1.0f);
-
-    const vec4 coldCol = vec4(0.6f, 0.9f, 1.0f, 1.0f);
-    const vec4 warmCol = vec4(1.0f, 0.8f, 0.7f, 1.0f);
+    const vec4 wetCol = vec4(0.3f, 0.6f, 0.3f, 1.0f);
 
 
     float light = dot(normalize(f_normal), normalize(dir));
@@ -48,7 +43,7 @@ void main() {
     float moisture = texture(moisture_data, f_uv).x;
 
     vec4 col = mix(dryCol, wetCol, smoothmap(moisture));
-    col = mix(col, upperCol, altitude * altitude * altitude);
+    col = mix(col, upperCol, pow(sin(altitude * 1.57f), 2.0f));
 
     fragColor = vec4(col.xyz * light, 1.0f);
 
