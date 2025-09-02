@@ -3,7 +3,7 @@
 
 #include <string>
 
-std::string read_file(std::string name);
+std::string readFile(std::string name);
 
 void gl_error();
 

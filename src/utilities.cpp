@@ -6,18 +6,32 @@
 
 #include "utilities.h"
 
-std::string read_file(std::string name) {
-    std::ifstream file { name };
+std::string readFile(std::string name) {
+    std::string result {};
 
-    std::string text {};
     std::string line {};
 
+    std::ifstream file { name };
+
+    // Make sure the file actually exists
+    if (file.is_open() == false) {
+        std::cerr << "Fatal: unable to find file \"" << name << "\"." << std::endl;
+        exit(EXIT_FAILURE);
+    }
+
     while (std::getline(file, line)) {
-        text += line + "\n";
+        result.append(line)
+              .append("\n");
     }
 
     file.close();
-    return text;
+
+    const std::string delimiter { "{CUT}" };
+    int begin = result.find(delimiter) + delimiter.length();
+
+    int end = result.find(delimiter, begin);
+
+    return result.substr(begin, end - begin);
 }
 
 void gl_error() {

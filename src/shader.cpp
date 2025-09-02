@@ -7,6 +7,8 @@
 #include "shader.h"
 #include "utilities.h"
 
+#include <iostream>
+
 void Shader::use() {
     glUseProgram(program);
 }
@@ -16,7 +18,7 @@ void Shader::initialise(std::string vert, std::string frag) {
     char info[512];
 
     // Vertex shader
-    std::string vert_shader_src = read_file(vert);
+    std::string vert_shader_src = readFile(vert);
     const char* vert_shader_src_arr { vert_shader_src.c_str() };
     
     unsigned int vert_shader;
@@ -29,11 +31,12 @@ void Shader::initialise(std::string vert, std::string frag) {
         char info[512];
         glGetShaderInfoLog(vert_shader, 512, NULL, info);
         printf("Failed to compile vert shader '%s'; %s\n", vert.c_str(), info);
+        std::cout << "src: " << vert_shader_src << std::endl;
         exit(EXIT_FAILURE);
     }
 
     // Fragment shader
-    std::string frag_shader_src = read_file(frag);
+    std::string frag_shader_src = readFile(frag);
     const char* frag_shader_src_arr { frag_shader_src.c_str() };
 
     unsigned int frag_shader;
